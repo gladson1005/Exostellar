@@ -1,0 +1,1013 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Stellar Stories: Space Weather</title>
+
+ <link rel="stylesheet" href="nasa1.css" />
+  <title>Full Width Navbar</title>
+    <title>Top Right Go Back Button</title>
+  <style>
+    body {
+      margin: 0;
+      background-color: #1e1e2f;
+      font-family: 'Segoe UI', sans-serif;
+    }
+
+    .go-back-btn {
+      position: fixed;
+      top: 20px;
+      right: 20px;
+      padding: 12px 25px;
+      color: white;
+      text-decoration: none;
+      font-size: 16px;
+      font-weight: bold;
+      background: linear-gradient(45deg, #3f3235, #161515, #1e90ff, #00c9ff);
+      background-size: 400% 400%;
+      border-radius: 30px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      animation: gradientMove 5s ease infinite;
+      z-index: 999;
+    }
+
+    .go-back-btn:hover {
+      transform: scale(1.05);
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.4);
+    }
+
+    @keyframes gradientMove {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Right "Go Back" Button -->
+  <a href="index.html" class="go-back-btn">← Go Back</a>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <body>
+  
+
+  <!-- OTHER CONTENT -->
+  <section id="journey-section">
+    <h2>Impacts — What Communities Experience</h2>
+        <p>Below are short, classroom-friendly descriptions of how different groups are affected and what steps they take.</p>
+  </section>
+</body><style>
+.hero {
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  color: #00ffc3;
+  padding: 0 20px;
+  background: linear-gradient(270deg, #0f2027, #203a43, #2c5364);
+  background-size: 600% 600%;
+  animation: gradientBG 15s ease infinite;
+}
+
+@keyframes gradientBG {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+.hero h1 {
+  font-size: 3rem;
+  text-shadow: 0 0 15px #00ffc3;
+}
+
+.hero p {
+  font-size: 1.2rem;
+  max-width: 700px;
+  margin: 20px auto;
+}
+
+.btn {
+  display: inline-block;
+  margin-top: 30px;
+  padding: 15px 30px;
+  background-color: #00ffc3;
+  color: #000;
+  font-size: 18px;
+  font-weight: bold;
+  text-decoration: none;
+  border-radius: 30px;
+  box-shadow: 0 0 20px #00ffc3;
+  transition: transform 0.3s ease;
+}
+</style>
+ 
+  <style>
+    body {
+
+      margin: 0;
+      font-family: 'Segoe UI', sans-serif;
+      background-color: #0b0f17;
+    }
+
+    /* Full-width gradient navbar */
+    nav {
+      width: 100%;
+      background: linear-gradient(to right, #1e4f43, #596f89);
+      padding: 15px 40px;
+      display: flex;
+      justify-content: space-evenly; /* 👈 Equal gap between all links */
+      align-items: center;
+      border-bottom: 3px solid #00ffc3;
+      box-shadow: 0 4px 12px rgba(0, 255, 255, 0.3);
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+
+    nav a {
+      color: #ffffff;
+      text-decoration: none;
+      font-size: 18px;
+      font-weight: bold;
+      position: relative;
+      transition: color 0.3s ease;
+    }
+
+    nav a::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      bottom: -6px;
+      width: 100%;
+      height: 2px;
+      background-color: white;
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.3s ease;
+    }
+
+    nav a:hover {
+      color: #000000;
+    }
+
+    nav a:hover::after {
+      transform: scaleX(1);
+    }
+
+    /* Responsive layout */
+    @media screen and (max-width: 600px) {
+      nav {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      nav a {
+        margin-bottom: 10px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+
+</body>
+</html>
+
+
+<style>
+  /* Reset & base */
+  * {
+    box-sizing: border-box;
+  }
+  body, html {
+
+    margin: 0; padding: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    color: #f0f0f0;
+    background: linear-gradient(to bottom, #000011, #001133);
+    overflow-x: hidden;
+  }
+  
+
+  a {
+    color: #0ff;
+    text-decoration: none;
+  }
+  a:hover {
+    text-decoration: underline;
+  }
+
+  /* Container for content */
+  .container {
+    max-width: 900px;
+    margin: auto;
+    padding: 0 20px 50px;
+  }
+
+  /* Header */
+  header {
+    text-align: center;
+    padding: 60px 20px 40px;
+  }
+  header h1 {
+    font-size: 3em;
+    margin: 0 0 10px;
+    color: #0ff;
+    text-shadow: 0 0 15px #0ff;
+  }
+  header p {
+    font-size: 1.3em;
+    line-height: 1.4;
+    color: #ddd;
+  }
+
+  /* Section style */
+  section {
+    margin-bottom: 70px;
+    padding: 40px 20px;
+    border-radius: 15px;
+    background: rgba(255, 165, 0, 0.05);
+    box-shadow: 0 0 20px rgba(255, 165, 0, 0.15);
+    backdrop-filter: blur(8px);
+  }
+
+  section h2 {
+    font-size: 2.5em;
+    margin-bottom: 10px;
+    color: #0ff;
+    text-shadow: 0 0 10px #0ff;
+  }
+  section p {
+    font-size: 1.1em;
+    line-height: 1.5;
+    color: #eee;
+  }
+
+  /* Images with animation */
+  .animated-img {
+    width: 100%;
+    max-width: 600px;
+    border-radius: 15px;
+    margin: 20px auto 0;
+    display: block;
+    filter: drop-shadow(0 0 10px #0ff);
+    animation: glowPulse 3s ease-in-out infinite;
+  }
+  @keyframes glowPulse {
+    0%, 100% {
+      filter: drop-shadow(0 0 10px #0ff);
+      transform: scale(1);
+    }
+    50% {
+      filter: drop-shadow(0 0 25px #0ff);
+      transform: scale(1.05);
+    }
+  }
+
+  /* Parallax star field */
+  .star-field {
+    position: fixed;
+    top: 0; left: 0; right: 0; bottom: 0;
+    pointer-events: none;
+    z-index: 0;
+    background:
+      radial-gradient(2px 2px at 20% 30%, #fff, transparent),
+      radial-gradient(1.5px 1.5px at 40% 70%, #fff, transparent),
+      radial-gradient(2.5px 2.5px at 70% 10%, #fff, transparent),
+      radial-gradient(1px 1px at 80% 80%, #fff, transparent),
+      radial-gradient(1.8px 1.8px at 30% 50%, #fff, transparent);
+    background-repeat: repeat;
+    background-size: 100px 100px;
+    animation: starTwinkle 5s linear infinite;
+  }
+  @keyframes starTwinkle {
+    0%, 100% {opacity: 1;}
+    50% {opacity: 0.6;}
+  }
+
+  /* Floating comet */
+  .comet {
+    position: fixed;
+    width: 150px;
+    height: 5px;
+    background: linear-gradient(90deg, #0ff, transparent);
+    border-radius: 50%;
+    top: 20%;
+    left: -200px;
+    filter: drop-shadow(0 0 15px #0ff);
+    animation: cometMove 10s linear infinite;
+    z-index: 1;
+  }
+  @keyframes cometMove {
+    0% {
+      transform: translateX(0) translateY(0) rotate(20deg);
+      opacity: 1;
+    }
+    80% {
+      opacity: 1;
+    }
+    100% {
+      transform: translateX(120vw) translateY(30vh) rotate(20deg);
+      opacity: 0;
+    }
+  }
+
+  /* Button */
+  .btn {
+    background: #0ff;
+    border: none;
+    padding: 12px 28px;
+    border-radius: 25px;
+    color: #222;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 0 0 12px #0ff;
+    transition: background-color 0.3s ease;
+    display: inline-block;
+    margin-top: 20px;
+  }
+  .btn:hover {
+    background: #e59400;
+  }
+
+  /* Story progression animation */
+  .fade-in {
+    animation: fadeIn 1.5s ease forwards;
+    opacity: 0;
+  }
+  @keyframes fadeIn {
+    to {
+      opacity: 1;
+    }
+  }
+
+  /* Responsive */
+  @media (max-width: 600px) {
+    header h1 {
+      font-size: 2.2em;
+    }
+    section h2 {
+      font-size: 1.8em;
+    }
+  
+
+  }
+</style>
+</head>
+<body>
+
+<div class="star-field"></div>
+<div class="comet"></div>
+
+
+ <!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Smooth Scroll Example</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background-color: #0b0f17;
+      color: white;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    .btn {
+      display: inline-block;
+      margin: 50px;
+      padding: 15px 30px;
+      background-color: #00ffc3;
+      color: #000;
+      text-decoration: none;
+      font-size: 18px;
+      font-weight: bold;
+      border-radius: 8px;
+    }
+
+    section {
+      padding: 50px;
+    }
+  </style>
+</head>
+<body>
+</body>
+</html>
+
+
+<div class="container">
+
+  <section id="page1" class="fade-in">
+    <h2 id="flary">Meet Flary the Solar Flare</h2>
+    <p>Flary is a solar flare bursting out of the Sun's surface, carrying energy through space at lightning speed.</p>
+    <img src="https://imgs.search.brave.com/F2Gc1atP4260w40xfbV0N3PCu8DUI6GiWuWT45aAvHw/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly93d3cu/bm9hYS5nb3Yvc2l0/ZXMvZGVmYXVsdC9m/aWxlcy9zdHlsZXMv/bGFuZHNjYXBlX3dp/ZHRoXzEyNzUvcHVi/bGljLzIwMjUtMDQv/MjAyNC0xMF9HT0VT/LTE5X1NVVklfWDkt/ZmxhcmVfMjAyNDA5/MDMucG5nP2g9OTY5/YzdhY2QmaXRvaz1m/cVI2dVowbw" alt="Solar Flare" class="animated-img" />
+   
+    <a href="nasa3.html" class="btn" onclick="goToPage(2)">About Flary</a>
+  </section>
+ >
+
+  <section id="page2" style="display:none;">
+    <h2>Space Weather Hits Earth</h2>
+    <p>When Flary reaches Earth, it interacts with our magnetic field, causing beautiful auroras and disruptions alike.</p>
+    <img src="https://science.nasa.gov/wp-content/uploads/2024/09/cme-soho-eit-c2-2002.jpg?resize=768,739" alt="Aurora Borealis" class="animated-img" />
+    <button class="btn" onclick="goToPage(3)">Next</button>
+  </section>
+
+  <section id="page3" style="display:none;">
+    <h2>Impact on Farmers and Pilots</h2>
+    <p>Farmers lose GPS signals, pilots reroute flights, and power grids may be strained because of solar storms.</p>
+    <img src="https://i.imgur.com/1TjzvQE.png" alt="Farmers & Pilots" class="animated-img" />
+    <button class="btn" onclick="goToPage(4)">Next</button>
+  </section>
+
+  <section id="page4" style="display:none;">
+    <h2>Auroras Light the Sky</h2>
+    <p>One magical effect of space weather is the shimmering auroras, dancing colors lighting up polar skies.</p>
+    <img src="https://imgs.search.brave.com/9PMDX-ObxzHZNBYhiUwMO6I8Bzeftoff-h9GMEVANcI/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly9jZG4u/bW9zLmNtcy5mdXR1/cmVjZG4ubmV0L2Jh/UjI2Z1F3SmV1YjRx/c1VwMmQ2ZEguanBn" alt="Aurora Lights" class="animated-img" />
+    <button class="btn" onclick="goToPage(5)">Next</button>
+  </section>
+
+  <section id="page5" style="display:none;">
+    <h2>The End of Our Journey</h2>
+    <p>Thanks for traveling with Flary! Stay curious and keep exploring the mysteries of space weather.</p>
+    <img src="https://i.imgur.com/eRUcmk6.png" alt="Stars" class="animated-img" />
+    <button class="btn" onclick="goToPage(1)">Restart</button>
+  </section>
+
+</div>
+
+<script>
+  function goToPage(pageNumber) {
+    const totalPages = 5;
+    for (let i = 1; i <= totalPages; i++) {
+      const section = document.getElementById('page' + i);
+      if (i === pageNumber) {
+        section.style.display = 'block';
+        section.classList.add('fade-in');
+      } else {
+        section.style.display = 'none';
+        section.classList.remove('fade-in');
+      }
+    }
+    window.scrollTo({top: 0, behavior: 'smooth'});
+  }
+</script>
+
+</body>
+</html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Stellar Stories: Home</title>
+<style>
+  /* Basic styles from previous example, simplified for clarity */
+  body {
+    background: linear-gradient(to bottom, #000011, #001133);
+    color: #f0f0f0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    text-align: center;
+    padding: 60px 20px;
+  }
+  h1 {
+    font-size: 3em;
+    color: #0ff;
+    text-shadow: 0 0 15px #0ff;
+    margin-bottom: 0.2em;
+  }
+  p {
+    font-size: 1.3em;
+    margin-bottom: 1.5em;
+  }
+  a.btn {
+    display: inline-block;
+    background: #0ff;
+    color: #222;
+    padding: 15px 30px;
+    font-weight: bold;
+    text-decoration: none;
+    border-radius: 25px;
+    box-shadow: 0 0 12px #0ff;
+    transition: background-color 0.3s ease;
+  }
+  a.btn:hover {
+    background: #e59400;
+  }
+</style>
+</head>
+
+</html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Meet Flary</title>
+<style>
+  body {
+    background: linear-gradient(to bottom, #000011, #001133);
+    color: #f0f0f0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    max-width: 900px;
+    margin: 40px auto;
+    padding: 0 20px;
+    text-align: center;
+  }
+  h2 {
+    font-size: 2.5em;
+    color: #0ff;
+    text-shadow: 0 0 10px #0ff;
+  }
+  p {
+    font-size: 1.2em;
+    margin-bottom: 2em;
+  }
+  img {
+    max-width: 100%;
+    border-radius: 15px;
+    filter: drop-shadow(0 0 10px #0ff);
+    animation: glowPulse 3s ease-in-out infinite;
+    margin-bottom: 2em;
+  }
+  @keyframes glowPulse {
+    0%, 100% {
+      filter: drop-shadow(0 0 10px #0ff);
+      transform: scale(1);
+    }
+    50% {
+      filter: drop-shadow(0 0 25px #0ff);
+      transform: scale(1.05);
+    }
+  }
+  nav a {
+    margin: 0 10px;
+    color: #0ff;
+    font-weight: bold;
+    text-decoration: none;
+    font-size: 1.2em;
+  }
+  nav a:hover {
+    text-decoration: underline;
+  }
+</style>
+</head>
+<body>
+
+  <nav>
+    <a href="nasa2.html">Home</a> |
+    <a href="#intro">Next &raquo;</a>
+  </nav>
+</body>
+</html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Space Weather Hits Earth</title>
+<style>
+  /* Same styles as page1 for consistency */
+  body {
+    background: linear-gradient(to bottom, #000011, #001133);
+    color: #f0f0f0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    max-width: 900px;
+    margin: 40px auto;
+    padding: 0 20px;
+    text-align: center;
+  }
+  h2 {
+    font-size: 2.5em;
+    color: #0ff;
+    text-shadow: 0 0 10px #0ff;
+  }
+  p {
+    font-size: 1.2em;
+    margin-bottom: 2em;
+  }
+  img {
+    max-width: 100%;
+    border-radius: 15px;
+    filter: drop-shadow(0 0 10px #0ff);
+    animation: glowPulse 3s ease-in-out infinite;
+    margin-bottom: 2em;
+  }
+  @keyframes glowPulse {
+    0%, 100% {
+      filter: drop-shadow(0 0 10px #0ff);
+      transform: scale(1);
+    }
+    50% {
+      filter: drop-shadow(0 0 25px #0ff);
+      transform: scale(1.05);
+    }
+  }
+  nav a {
+    margin: 0 10px;
+    color: #ffae00;
+    font-weight: bold;
+    text-decoration: none;
+    font-size: 1.2em;
+  }
+  nav a:hover {
+    text-decoration: underline;
+  }
+</style>
+</head>
+<body>
+  <h2 id="intro">Space Weather Hits Earth</h2>
+  <p>When Flary reaches Earth, it interacts with our magnetic field, causing beautiful auroras and disruptions alike.</p>
+  <img src="https://imgs.search.brave.com/joLcjLtRkZ7MSCRPP3vHUGC-1dWfpaJd8DFQYy9Qqj0/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly9jZG4u/bW9zLmNtcy5mdXR1/cmVjZG4ubmV0L0tI/TWZkZ1JIcHBaNVVq/dVFiSFlTYVAuanBn" alt="Aurora Borealis" />
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Space Weather and Earth</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background-color: #0b0f17;
+      color: #f0f0f0;
+      line-height: 1.6;
+    }
+
+    .container {
+      max-width: 900px;
+      margin: 40px auto;
+      padding: 20px;
+      background-color: #111926;
+      border-radius: 10px;
+      box-shadow: 0 0 10px rgba(0,255,255,0.1);
+    }
+
+    h1 {
+      text-align: center;
+      color: #00ffc3;
+    }
+
+    img {
+      width: 100%;
+      border-radius: 8px;
+      margin-top: 20px;
+      margin-bottom: 30px;
+    }
+
+    p {
+      margin-bottom: 20px;
+    }
+
+    strong {
+      color: #00ffc3;
+    }
+
+    @media screen and (max-width: 600px) {
+      .container {
+        padding: 15px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1 id="flary">Space Weather Hits Earth</h1>
+ 
+    <img src="https://www.nasa.gov/wp-content/uploads/2021/12/space_weather_earth_option.png" alt="Aurora over Earth from ISS">
+
+   
+    <p><strong>What is Space Weather?</strong><br>
+    Space weather refers to the dynamic conditions in Earth's outer space environment, primarily driven by solar activity such as flares, solar wind, and coronal mass ejections. These solar events eject charged particles and magnetic fields that can travel across space and impact Earth.</p>
+
+    <p><strong>How Does It Affect Earth?</strong><br>
+    When these energetic particles reach Earth, they interact with our magnetosphere—the magnetic field surrounding the planet. This can lead to geomagnetic storms, which cause auroras, but also pose threats to satellites, spacecraft, and high-altitude flights.</p>
+
+    <p><strong>Auroras: Nature’s Light Show</strong><br>
+    Auroras are beautiful, glowing lights that appear near the North and South Poles when charged particles from the Sun excite gases in Earth’s atmosphere. These shimmering curtains of green, purple, and red are one of the most stunning effects of space weather.</p>
+
+    <p><strong>Risks and Real-World Impacts</strong><br>
+    Space weather can interfere with communication systems, disrupt GPS navigation, cause radiation exposure to astronauts, and even lead to power outages. Modern infrastructure relies heavily on technology that can be vulnerable to space-based disturbances.</p>
+  </div>
+</body>
+</html>
+
+
+  <nav>
+    <a href="#flary">&laquo; Previous</a> |
+    <a href="#piolts">Next &raquo;</a>
+  </nav>
+</body>
+</html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Impact on Farmers and Pilots</title>
+<style>
+  /* Same styles as previous pages */
+  body {
+    background: linear-gradient(to bottom, #000011, #001133);
+    color: #f0f0f0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    max-width: 900px;
+    margin: 40px auto;
+    padding: 0 20px;
+    text-align: center;
+  }
+  h2 {
+    font-size: 2.5em;
+    color: #0ff;
+    text-shadow: 0 0 10px #0ff;
+  }
+  p {
+    font-size: 1.2em;
+    margin-bottom: 2em;
+  }
+  img {
+    max-width: 100%;
+    border-radius: 15px;
+    filter: drop-shadow(0 0 10px #0ff);
+    animation: glowPulse 3s ease-in-out infinite;
+    margin-bottom: 2em;
+  }
+  @keyframes glowPulse {
+    0%, 100% {
+      filter: drop-shadow(0 0 10px #0ff);
+      transform: scale(1);
+    }
+    50% {
+      filter: drop-shadow(0 0 25px #0ff);
+      transform: scale(1.05);
+    }
+  }
+  nav a {
+    margin: 0 10px;
+    color: #0ff;
+    font-weight: bold;
+    text-decoration: none;
+    font-size: 1.2em;
+  }
+  nav a:hover {
+    text-decoration: underline;
+  }
+</style>
+</head>
+<body>
+  <h2 id="piolts">Impact on Farmers and Pilots</h2>
+  <p>Farmers lose GPS signals, pilots reroute flights, and power grids may be strained because of solar storms.</p>
+  <img src="https://imgs.search.brave.com/mfKdN9zFUMcF5AYjTTdmSG2G8taOWj7TCxu9TTd0zLs/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly93d3cu/aW50ZXJuYXRpb25h/bGluc3VyYW5jZS5v/cmcvc2l0ZXMvZGVm/YXVsdC9maWxlcy9p/bmxpbmUtaW1hZ2Vz/L2ltYWdlXzIxLnBu/Zw" alt="Farmers and Pilots" />
+<p><center><h3>🌦️ Space Weather: Impact on Farmers and Pilots</h3></center>
+Space weather refers to the conditions in space that are influenced by activity from the Sun — such as solar flares, coronal mass ejections (CMEs), and solar wind. While these might sound like distant cosmic events, their effects reach right down to Earth, causing serious disruptions to modern technology. For two key professions — farmers and pilots — these disruptions can be particularly challenging.</p> 
+
+<p><center><h3>🚜 Impact on Farmers</h3></center>
+Modern farming has gone digital. Farmers rely on precision agriculture, a method that uses GPS-guided tractors, drones, and data mapping to plant and harvest crops with incredible accuracy. However, solar storms can interfere with satellite signals, including the Global Positioning System (GPS).
+
+During space weather events, GPS signals become unreliable or completely unavailable.
+
+Tractors may plant seeds in the wrong rows, waste fertilizer, or spray chemicals unevenly.
+
+This results in lower yields, higher costs, and wasted time — all of which can be devastating during busy planting or harvesting seasons.</p> 
+
+<p><center><h3>✈️ Impact on Pilots and Aviation</h3></center>
+Airlines, especially those flying over polar regions, are also vulnerable to solar storms. During high solar activity:
+
+High-frequency (HF) radio communication can fail — a critical issue for flights in remote areas like over the Arctic.
+
+Radiation levels increase at high altitudes, which is a risk for both pilots and passengers.
+
+Flights must often be rerouted to avoid communication blackouts and radiation, resulting in:
+
+Longer flight paths
+
+Increased fuel consumption
+
+Flight delays and higher costs
+
+In extreme cases, aviation authorities may ground certain flights for safety.</p> 
+
+<p><center><h3>⚡ Ground Infrastructure Risks</h3></center>
+Beyond the air and the fields, space weather also affects the power grid and communication systems:
+
+Electrical transformers may overheat or fail.
+
+Farms lose irrigation control systems, and aviation towers lose radar support.
+
+These failures affect daily operations, food distribution, and passenger safety.</p> 
+ 
+  <!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Space Weather: Impact on Farmers and Pilots</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background-color: #0b0f17;
+      color: #f0f0f0;
+      line-height: 1.6;
+    }
+
+    .container {
+      max-width: 900px;
+      margin: 40px auto;
+      padding: 20px;
+      background-color: #111926;
+      border-radius: 10px;
+      box-shadow: 0 0 10px rgba(0,255,255,0.1);
+    }
+
+    h1 {
+      text-align: center;
+      color: #00ffc3;
+      font-size: 28px;
+      margin-bottom: 20px;
+    }
+
+    img {
+      width: 100%;
+      border-radius: 8px;
+      margin-top: 10px;
+      margin-bottom: 30px;
+    }
+
+    p {
+      margin-bottom: 20px;
+      font-size: 16px;
+    }
+
+    strong {
+      color: #00ffc3;
+    }
+
+    @media screen and (max-width: 600px) {
+      .container {
+        padding: 15px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1 id="farmer">Space Weather: Impact on Farmers and Pilots</h1>
+    
+    <img src="https://cdn.mos.cms.futurecdn.net/h5qaDVCorETa6PzZUYPPG.jpg" alt="Aurora over Earth from ISS">
+
+    <p><strong>What is Space Weather?</strong><br>
+    Space weather is caused by solar activity like solar flares and coronal mass ejections (CMEs). These events shoot out charged particles that travel through space and can collide with Earth's magnetic field, causing various disruptions both in the sky and on the ground.</p>
+
+    <p><strong>Impact on Farmers</strong><br>
+    Many farmers today rely on precision agriculture — using GPS to plant, spray, and harvest crops with accuracy. During solar storms, GPS signals can be lost or become inaccurate, which leads to delayed farming operations, poor crop treatment, and loss of productivity. The economic consequences can be significant, especially during critical planting or harvesting periods.</p>
+
+    <p><strong>Impact on Pilots and Aviation</strong><br>
+    Space weather can create dangerous radiation levels in the upper atmosphere and interfere with radio signals. Pilots, especially those flying polar routes, may have to reroute flights to avoid high-radiation zones or communication blackouts. This increases flight time, fuel usage, and cost. High-frequency (HF) radio communication — essential in some flight zones — may completely fail during severe space weather.</p>
+
+    <p><strong>Power Grids and Technology</strong><br>
+    On the ground, intense space weather can overload power grids. Transformers may be damaged, and widespread blackouts can occur. This affects farmers’ irrigation systems, cold storage, and aviation communication towers. Even a single solar storm can cost millions in damage and lost services.</p>
+
+    <p><strong>Why It Matters</strong><br>
+    As we depend more on satellites, GPS, and global communication systems, space weather becomes a real threat to daily life. Farmers and pilots — often far from city tech hubs — are among the most vulnerable. Being aware and prepared helps reduce risk and keep operations running smoothly when the Sun sends a storm our way.</p>
+  </div>
+</body>
+</html>
+
+  
+  <nav>
+    <a href="#intro">&laquo; Previous</a> |
+    <a href="#sky">Next &raquo;</a>
+  </nav>
+</body>
+</html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Auroras Light the Sky</title>
+<style>
+  /* Same styles */
+  body {
+    background: linear-gradient(to bottom, #000011, #001133);
+    color: #f0f0f0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    max-width: 900px;
+    margin: 40px auto;
+    padding: 0 20px;
+    text-align: center;
+  }
+  h2 {
+    font-size: 2.5em;
+    color: #0ff;
+    text-shadow: 0 0 10px #0ff;
+  }
+  p {
+    font-size: 1.2em;
+    margin-bottom: 2em;
+  }
+  img {
+    max-width: 100%;
+    border-radius: 15px;
+    filter: drop-shadow(0 0 10px #0ff);
+    animation: glowPulse 3s ease-in-out infinite;
+    margin-bottom: 2em;
+  }
+  @keyframes glowPulse {
+    0%, 100% {
+      filter: drop-shadow(0 0 10px #0ff);
+      transform: scale(1);
+    }
+    50% {
+      filter: drop-shadow(0 0 25px #0ff);
+      transform: scale(1.05);
+    }
+  }
+  nav a {
+    margin: 0 10px;
+    color: #0ff;
+    font-weight: bold;
+    text-decoration: none;
+    font-size: 1.2em;
+  }
+  nav a:hover {
+    text-decoration: underline;
+  }
+
+
+</style>
+</head>
+<body>
+  <h2 id="sky">Auroras Light the Sky</h2>
+  <p>One magical effect of space weather is the shimmering auroras, dancing colors lighting up polar skies.</p>
+  <img src="https://imgs.search.brave.com/9PMDX-ObxzHZNBYhiUwMO6I8Bzeftoff-h9GMEVANcI/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly9jZG4u/bW9zLmNtcy5mdXR1/cmVjZG4ubmV0L2Jh/UjI2Z1F3SmV1YjRx/c1VwMmQ2ZEguanBn" alt="Aurora Lights" />
+  <nav>
+  <h4><b> About Auroras Light the Sky =></b></h4>
+  <a href="nasa6.html" class="btn">OPEN</a>
+ <a href="nasa1.html" class="btn">BACK</a> 
+ <style>
+    .footer {
+  background-color: #0b4f74;
+  color: #fff;
+  padding: 30px 20px;
+  text-align: center;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.footer-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.footer-logo {
+  max-width: 150px;
+  margin-bottom: 15px;
+}
+
+.footer-text h2 {
+  margin: 0;
+  font-size: 24px;
+  letter-spacing: 2px;
+}
+
+.footer-text p {
+  margin: 5px 0;
+  font-size: 14px;
+  text-transform: uppercase;
+  color: #aaa;
+}
+
+.footer-text small {
+  display: block;
+  margin-top: 10px;
+  font-size: 12px;
+  color: #e8e8e8;
+}
+
+ </style>
+
+<footer class="footer">
+  <div class="footer-content">
+    <img src="C:\Users\hp\OneDrive\Desktop\sample project\nasa space app\exostellar.jpg" alt="eXostellar Logo" class="footer-logo">
+    <div class="footer-text">
+      <h2>eXostellar</h2>
+      <p>KNOW THE UNKNOWN</p>
+      <small>Powered by Team </small>
+    </div>
+  </div>
+</footer>

@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Meet Flary the Solar Flare</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />y
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Top Right Go Back Button</title>
+  <style>
+    body {
+      margin: 0;
+      background-color: #1e1e2f;
+      font-family: 'Segoe UI', sans-serif;
+    }
+
+    .go-back-btn {
+      position: fixed;
+      top: 20px;
+      right: 20px;
+      padding: 12px 25px;
+      color: white;
+      text-decoration: none;
+      font-size: 16px;
+      font-weight: bold;
+      background: linear-gradient(45deg, #3f3235, #161515, #1e90ff, #00c9ff);
+      background-size: 400% 400%;
+      border-radius: 30px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      animation: gradientMove 5s ease infinite;
+      z-index: 999;
+    }
+
+    .go-back-btn:hover {
+      transform: scale(1.05);
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.4);
+    }
+
+    @keyframes gradientMove {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Right "Go Back" Button -->
+  <a href="javascript:history.back()" class="go-back-btn">← Go Back</a>
+
+</body>
+</html>
+
+
+<body>
+      
+    
+   
+
+  <header>
+    <h1><I>Solar Flare<I></h1>
+  
+  </header>
+
+  <main>
+    <!-- Animation section -->
+    <section class="animation-container">
+      <div class="sun">
+        <div class="flare"></div>
+      </div>
+    </section>
+
+
+</body>
+</html>
+<style>
+/* Basic reset */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Segoe UI', sans-serif;
+  background: #000;
+  color: #fff;
+  line-height: 1.6;
+  text-align: center;
+  padding: 20px;
+}
+
+/* Header styles */
+header {
+  margin-bottom: 30px;
+}
+
+h1 {
+  font-size: 2.5rem;
+  color: #ffcc00;
+}
+
+p {
+  max-width: 600px;
+  margin: 0 auto;
+  font-size: 1.2rem;
+}
+
+/* Animation section */
+.animation-container {
+  margin: 40px auto;
+  position: relative;
+  width: 200px;
+  height: 200px;
+}
+
+.sun {
+  width: 200px;
+  height: 200px;
+  background: radial-gradient(circle at center, #ff6a00, #b30000);
+  border-radius: 50%;
+  position: relative;
+  animation: pulse 3s infinite;
+}
+
+.flare {
+  width: 100px;
+  height: 100px;
+  background: radial-gradient(circle, #fff200, transparent);
+  position: absolute;
+  top: -30px;
+  left: 50%;
+  transform: translateX(-50%);
+  border-radius: 50%;
+  opacity: 0.7;
+  animation: flareOut 2s infinite;
+}
+
+@keyframes pulse {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.05); }
+  100% { transform: scale(1); }
+}
+
+@keyframes flareOut {
+  0% {
+    transform: translateX(-50%) scale(0.8);
+    opacity: 0.7;
+  }
+  50% {
+    transform: translateX(-50%) scale(1.5);
+    opacity: 0.2;
+  }
+  100% {
+    transform: translateX(-50%) scale(0.8);
+    opacity: 0.7;
+  }
+}
+
+/* Gallery section */
+.gallery {
+  margin-top: 60px;
+}
+
+.gallery h2 {
+  color: #ffcc00;
+  margin-bottom: 20px;
+}
+
+.gallery-images {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 15px;
+}
+
+.gallery-images img {
+  width: 200px;
+  height: auto;
+  border-radius: 10px;
+  border: 2px solid #ffcc00;
+  transition: transform 0.3s ease;
+}
+
+.gallery-images img:hover {
+  transform: scale(1.05);
+}
+
+/* Footer */
+footer {
+  margin-top: 50px;
+  color: #888;
+}
+</style>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Meet Flary the Solar Flare</title>
+  <style>
+    body {
+      font-family: 'Comic Sans MS', cursive, sans-serif;
+      background: linear-gradient(to top, rgb(8, 14, 14), #534d4d);
+      color: #cbc7c7;
+      padding: 20px;
+      max-width: 900px;
+      margin: auto;
+    }
+
+    h1, h2 {
+      color: #ff6f00;
+      text-align: center;
+    }
+
+    .flary-img {
+      display: block;
+      margin: 0 auto 20px;
+      width: 200px;
+      border-radius: 50%;
+    }
+
+    .section {
+      margin-bottom: 40px;
+    }
+
+    .fun-facts ul {
+      list-style-type: "🌟 ";
+      padding-left: 20px;
+    }
+
+    .quiz {
+      background: #114862;
+      padding: 20px;
+      border: 2px dashed #ffb300;
+      border-radius: 10px;
+    }
+
+    .quiz button {
+      background: #ff6f00;
+      color: white;
+      border: none;
+      padding: 10px 15px;
+      font-size: 1em;
+      cursor: pointer;
+      border-radius: 5px;
+    }
+
+    .quiz-result {
+      margin-top: 15px;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>🌞 Meet Flary the Solar Flare! 🔥</h1>
+
+  <img src="https://imgs.search.brave.com/oO39x3jCQfZy7vTzp3KQC4H2L745W2rTssSNpW5nVFo/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly9zdnMu/Z3NmYy5uYXNhLmdv/di92aXMvYTAxMDAw/MC9hMDExODAwL2Ew/MTE4NjgvTWF5XzVf/MjAxNV9GaXZlX0Fj/cm9zc19ub19MYWJl/bHNfcHJpbnQuanBn" alt="Solar Flare" class="flary-img">
+
+  <div class="section">
+    <h2>👋 Who is Flary?</h2>
+    <p>
+      Flary is a friendly solar flare from the Sun! Flary zooms through space with tons of energy, helping us learn about how our Sun behaves. With bright flames and powerful bursts, Flary teaches students about the amazing science of space weather!
+    </p>
+  </div>
+<br><br>
+  <div class="section">
+    <h2>☀️ What is a Solar Flare?</h2>
+    <p>
+      A solar flare is a sudden, giant explosion on the surface of the Sun. These explosions release energy in the form of:
+    </p><br><br>
+    <ul>
+      <li>X-rays</li>
+      <li>Light and heat</li>
+      <li>Solar particles</li>
+    </ul><br><br>
+    <p>
+      Solar flares can cause auroras on Earth and even interrupt radio and GPS signals!
+    </p>
+  </div><br><br>
+
+  <div class="section fun-facts">
+    <h2>💡 Flary's Fun Facts!</h2>
+    <ul>
+      <li>Solar flares travel at the speed of light — 300,000 km/second!</li>
+      <li>Flares happen near sunspots on the Sun’s surface.</li>
+      <li>The biggest flares are called "X-Class" flares — super powerful!</li>
+      <li>Solar flares help scientists learn about space weather.</li>
+    </ul>
+  </div><br><br>
+    <!-- Gallery section -->
+    <section class="gallery">
+      <h2>📸 Flary's Photo Gallery</h2>
+      <div class="gallery-images">
+        <img src="https://imgs.search.brave.com/Z4nCsGL14axbhtgBHLLxCe9i7T86y_222vZ4yzBYc8U/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly9pbWFn/ZXMubmV3c2NpZW50/aXN0LmNvbS93cC1j/b250ZW50L3VwbG9h/ZHMvMjAyNC8xMi8x/MjE2MDkzMy9TRUlf/MjMyOTY1ODY1Lmpw/Zw" alt="Solar Flare 1">
+        <img src="https://imgs.search.brave.com/HAGaHsnnycrqZA5BZPAh8Z9d2qh4CeRbFVuDwk395LU/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly9jLm5k/dHZpbWcuY29tLzIw/MjQtMDUva241bDcx/bDhfbmFzYS1zdW4t/XzYyNXgzMDBfMTJf/TWF5XzI0LmpwZz9k/b3duc2l6ZT03NzM6/NDM1" alt="Solar Flare 2">
+        <img src="https://svs.gsfc.nasa.gov/vis/a000000/a004400/a004491/Sept2017_X8Flare_171A.07800_print.jpg" alt="Solar Flare 3">
+      </div>
+    </section><br><br><br>
+
+  <div class="section quiz">
+    <h2>🧠 Quick Quiz with Flary!</h2>
+    <p>What causes solar flares?</p>
+    <button onclick="checkAnswer(true)">A) Magnetic energy from sunspots ✅</button><br><br>
+    <button onclick="checkAnswer(false)">B) Lightning strikes on the Moon</button><br><br>
+    <div class="quiz-result" id="quiz-result"></div>
+  </div><br><br>
+
+  <script>
+    function checkAnswer(isCorrect) {
+      const result = document.getElementById('quiz-result');
+      if (isCorrect) {
+        result.textContent = "🎉 Correct! Solar flares come from magnetic energy near sunspots.";
+        result.style.color = 'green';
+      } else {
+        result.textContent = "❌ Oops! Try again. Hint: Sunspots and magnetic energy!";
+        result.style.color = 'red';
+      }
+    }
+  </script>
+
+</body>
+</html>

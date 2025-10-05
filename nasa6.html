@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Auroras – Dancing Lights of the Sky</title>
+      <style>
+    body {
+      margin: 0;
+      background-color: #1e1e2f;
+      font-family: 'Segoe UI', sans-serif;
+    }
+
+    .go-back-btn {
+      position: fixed;
+      top: 20px;
+      right: 20px;
+      padding: 12px 25px;
+      color: white;
+      text-decoration: none;
+      font-size: 16px;
+      font-weight: bold;
+      background: linear-gradient(45deg, #3f3235, #161515, #1e90ff, #00c9ff);
+      background-size: 400% 400%;
+      border-radius: 30px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      animation: gradientMove 5s ease infinite;
+      z-index: 999;
+    }
+
+    .go-back-btn:hover {
+      transform: scale(1.05);
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.4);
+    }
+
+    @keyframes gradientMove {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Right "Go Back" Button -->
+  <a href="javascript:history.back()" class="go-back-btn">← Go Back</a>
+  <style>
+    /* Reset & Base */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: linear-gradient(-45deg, #000010, #001d3d, #011627, #000011);
+      background-size: 400% 400%;
+      animation: auroraBG 20s ease infinite;
+      color: #f0f0f0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      overflow-x: hidden;
+      text-align: center;
+    }
+
+    @keyframes auroraBG {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    /* Stars - twinkling and drifting */
+    .stars {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    .star {
+      position: absolute;
+      width: 2px;
+      height: 2px;
+      background: #fff;
+      border-radius: 50%;
+      animation: twinkle 2s infinite alternate, drift 60s linear infinite;
+    }
+
+    @keyframes twinkle {
+      0% { opacity: 0.2; transform: scale(1); }
+      100% { opacity: 1; transform: scale(1.5); }
+    }
+
+    @keyframes drift {
+      0% { transform: translateY(0); }
+      100% { transform: translateY(100vh); }
+    }
+
+    /* Aurora overlay waves */
+    .aurora-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      background: repeating-linear-gradient(
+        120deg,
+        rgba(0, 255, 255, 0.03),
+        rgba(0, 255, 255, 0.03) 2px,
+        transparent 2px,
+        transparent 4px
+      );
+      animation: waveMove 25s linear infinite;
+      z-index: 1;
+    }
+
+    @keyframes waveMove {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-100%); }
+    }
+
+    /* Main Content */
+    .content {
+      position: relative;
+      z-index: 2;
+      padding: 5vh 5vw;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    h1 {
+      font-size: 3em;
+      color: #0ff;
+      text-shadow: 0 0 15px #0ff;
+      margin: 1em 0 0.5em;
+      animation: fadeInUp 2s ease forwards;
+    }
+
+    h2 {
+      color: #0ff;
+      font-size: 2em;
+      margin-top: 2em;
+      text-shadow: 0 0 10px #0ff;
+      animation: fadeInUp 2s ease forwards;
+    }
+
+    p {
+      font-size: 1.2em;
+      margin: 1.5em auto;
+      max-width: 800px;
+      line-height: 1.7em;
+      animation: fadeInUp 2s ease forwards;
+    }
+
+    img {
+      max-width: 90%;
+      border-radius: 15px;
+      margin: 2em auto;
+      filter: drop-shadow(0 0 15px #0ff);
+      animation: float 6s ease-in-out infinite, fadeInUp 3s ease forwards;
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
+    }
+
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* Footer quote */
+    .quote {
+      font-style: italic;
+      color: #aaa;
+      margin: 3em auto 2em;
+      animation: fadeInUp 3s ease forwards;
+    }
+    .hover-word {
+  display: inline-block;
+  transition: transform 0.3s ease, color 0.3s ease;
+  cursor: default;
+  will-change: transform;
+}
+
+.hover-word:hover {
+  transform: translateY(-5px) rotate(2deg) scale(1.05);
+  color: #00ffff;
+  text-shadow: 0 0 5px #00ffff;
+}
+
+  </style>
+</head>
+<body>
+
+  <!-- Stars -->
+  <div class="stars" id="stars"></div>
+
+  <!-- Aurora overlay -->
+  <div class="aurora-overlay"></div>
+
+  <!-- Main Content -->
+  <div class="content">
+    <h1>🌌 Auroras – Dancing Lights of the Sky</h1>
+
+    <p>Auroras are breathtaking natural light displays that dance across the skies near Earth’s polar regions. Often seen as glowing green, red, or violet curtains, these magical phenomena are the result of powerful interactions between the Sun and Earth’s magnetic field.</p>
+
+ <video width="640" height="360" controls>
+  <source src="https://svs.gsfc.nasa.gov/vis/a030000/a031200/a031281/ISS067_20220817_aurora_1080p25.mp4" type="video/mp4">
+  Your browser does not support the video tag.
+</video>
+    
+    <h2>🌞 Born from the Sun</h2>
+    <p>The journey of an aurora begins with the Sun. During periods of high solar activity, charged particles (solar wind) are ejected from the Sun’s corona and travel across space. When they collide with Earth’s magnetosphere, they’re guided toward the magnetic poles, where they interact with gases in our atmosphere and emit dazzling light.</p>
+
+    <h2>🌈 A Symphony of Colors</h2>
+    <p>The colors in auroras depend on the gases involved. Oxygen emits green and red light, while nitrogen glows blue and purple. The altitude and energy level of the collisions also affect the intensity and shade of the colors. Green is most common, but rare red and blue auroras signal intense geomagnetic activity.</p>
+
+    <h2>📍 Best Places to See Auroras</h2>
+    <p>To catch a glimpse of auroras, visit high-latitude regions like Norway, Finland, Canada, Alaska, and Iceland. These locations offer the best views during long winter nights with minimal light pollution. However, during strong solar storms, auroras can be seen much farther south than usual.</p>
+
+    <h2>📡 The Hidden Power of Auroras</h2>
+    <p>While auroras are stunning to watch, they are also signs of geomagnetic storms that can disrupt GPS, radio signals, and even power grids. Satellites and astronauts are exposed to increased radiation during these storms, which is why space weather monitoring is essential for aviation, communication, and space missions.</p>
+
+    <h2>🌠 Aurora in Myth and Culture</h2>
+    <p>For centuries, people around the world have interpreted auroras through mythology. The Vikings believed them to be reflections from Valkyrie armor, while Indigenous tribes saw them as ancestral spirits dancing in the sky. Today, they continue to inspire awe, art, and scientific exploration.</p>
+
+    <h2>🔭 Looking Ahead</h2>
+    <p>Scientists are constantly learning more about auroras through satellite missions and ground-based observatories. As solar activity increases in the coming years, we can expect more frequent and vivid auroras—reminding us of the dynamic forces at play between our planet and the cosmos.</p>
+
+    <p class="quote">“Even in darkness, the sky can light up with wonder.”</p>
+  </div>
+
+  <!-- JavaScript: Stars generation -->
+  <script>
+    const starsContainer = document.getElementById('stars');
+    for (let i = 0; i < 100; i++) {
+      const star = document.createElement('div');
+      star.classList.add('star');
+      star.style.top = `${Math.random() * 100}vh`;
+      star.style.left = `${Math.random() * 100}vw`;
+      star.style.animationDelay = `${Math.random() * 5}s`;
+      star.style.animationDuration = `${2 + Math.random() * 3}s`;
+      starsContainer.appendChild(star);
+    }
+  </script>
+  <script>
+  // Wrap each word in spans for hover animation
+  document.querySelectorAll('.content p, .content h1, .content h2').forEach(el => {
+    const words = el.textContent.split(' ').map(word => `<span class="hover-word">${word}</span>`);
+    el.innerHTML = words.join(' ');
+  });
+</script>
+
+
+</body>
+</html>

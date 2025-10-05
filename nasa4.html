@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Stellar Stories: Space Weather Quiz</title>
+    <style>
+    body {
+      margin: 0;
+      background-color: #1e1e2f;
+      font-family: 'Segoe UI', sans-serif;
+    }
+
+    .go-back-btn {
+      position: fixed;
+      top: 20px;
+      right: 20px;
+      padding: 12px 25px;
+      color: white;
+      text-decoration: none;
+      font-size: 16px;
+      font-weight: bold;
+      background: linear-gradient(45deg, #3f3235, #161515, #1e90ff, #00c9ff);
+      background-size: 400% 400%;
+      border-radius: 30px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      animation: gradientMove 5s ease infinite;
+      z-index: 999;
+    }
+
+    .go-back-btn:hover {
+      transform: scale(1.05);
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.4);
+    }
+
+    @keyframes gradientMove {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Right "Go Back" Button -->
+  <a href="javascript:history.back()" class="go-back-btn">← Go Back</a>
+
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', sans-serif;
+      background: radial-gradient(ellipse at center, #001028 0%, #000010 80%);
+      color: #f0f8ff;
+      overflow-x: hidden;
+    }
+
+    header {
+      padding: 40px 20px;
+      text-align: center;
+      background: linear-gradient(to right, #0f1a43, #243564);
+    }
+
+    h1 {
+      margin: 0;
+      font-size: 2.8em;
+    }
+
+    p.subtitle {
+      margin: 10px 0 0 0;
+      font-size: 1.2em;
+      opacity: 0.9;
+    }
+
+    .quiz-container {
+      max-width: 800px;
+      margin: 40px auto;
+      background: rgba(20, 25, 60, 0.85);
+      padding: 30px;
+      border-radius: 12px;
+      box-shadow: 0 0 30px rgba(0,0,0,0.7);
+      transition: transform 0.3s;
+    }
+    .quiz-container:hover {
+      transform: translateY(-5px);
+    }
+
+    .question {
+      margin-bottom: 25px;
+    }
+
+    .question h2 {
+      font-size: 1.4em;
+      margin-bottom: 15px;
+    }
+
+    .options button {
+      display: block;
+      margin: 10px 0;
+      padding: 12px;
+      width: 100%;
+      border: none;
+      border-radius: 6px;
+      font-size: 1em;
+      cursor: pointer;
+      background-color: #2b315c;
+      color: #eef;
+      transition: background-color 0.3s, transform 0.1s;
+    }
+    .options button:hover {
+      background-color: #3c4380;
+    }
+    .options button:active {
+      transform: scale(0.98);
+    }
+
+    .hidden {
+      display: none;
+    }
+
+    .result {
+      font-size: 1.6em;
+      margin-top: 30px;
+      text-align: center;
+    }
+
+    .mistakes {
+      margin-top: 25px;
+      background: rgba(255,255,255,0.1);
+      padding: 20px;
+      border-radius: 8px;
+    }
+    .mistakes h3 {
+      margin-top: 0;
+    }
+    .mistakes ul {
+      list-style: none;
+      padding-left: 0;
+    }
+    .mistakes ul li {
+      margin: 8px 0;
+    }
+
+    .animation {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: -1;
+    }
+    .star {
+      position: absolute;
+      background: white;
+      border-radius: 50%;
+      opacity: 0;
+    }
+    @keyframes twinkle {
+      0%,100% { opacity: 0; }
+      50% { opacity: 0.8; }
+    }
+    @keyframes drift {
+      from { transform: translateY(0) translateX(0); }
+      to { transform: translateY(-200px) translateX(50px); }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="animation" id="animation"></div>
+
+  <header>
+    <h1> Space Weather Quiz</h1>
+    <p class="subtitle">How solar storms impact Earth — test your knowledge!</p>
+  </header>
+
+  <div class="quiz-container" id="quiz">
+    <!-- Questions will show up here -->
+  </div>
+
+  <div class="result" id="result"></div>
+
+  <div class="mistakes" id="mistakes"></div>
+
+  <script>
+    const quizData = [
+      {
+        question: "What causes space weather?",
+        options: ["Solar flares", "Moon phases", "Asteroid belts", "Black holes"],
+        answer: "Solar flares"
+      },
+      {
+        question: "Which layer shields Earth from harmful solar particles?",
+        options: ["Ozone layer", "Magnetosphere", "Stratosphere", "Mesosphere"],
+        answer: "Magnetosphere"
+      },
+      {
+        question: "What can solar storms disrupt on Earth?",
+        options: ["Electric grids", "Satellites", "Radio communications", "All of the above"],
+        answer: "All of the above"
+      },
+      {
+        question: "What is a coronal mass ejection (CME)?",
+        options: [
+          "A solar wind stream",
+          "A large burst of solar plasma and magnetic field",
+          "A meteor shower",
+          "A moon ejection"
+        ],
+        answer: "A large burst of solar plasma and magnetic field"
+      },
+      {
+        question: "During strong solar storms, what could astronauts face?",
+        options: ["Radiation exposure", "Micro‑meteorite impact", "Zero gravity loss", "Time dilation"],
+        answer: "Radiation exposure"
+      },
+      {
+        question: "Which instrument helps monitor solar activity?",
+        options: ["Seismometer", "Spectrometer", "Solar telescope", "Barometer"],
+        answer: "Solar telescope"
+      },
+      {
+        question: "What is the 11‑year solar cycle about?",
+        options: [
+          "Cycle of moon phases",
+          "Recurring changes in solar activity",
+          "Earth’s seasons cycle",
+          "Tidal cycles"
+        ],
+        answer: "Recurring changes in solar activity"
+      },
+      {
+        question: "Which color auroras appear from solar storms?",
+        options: ["Green & red", "Blue only", "Pink only", "Black"],
+        answer: "Green & red"
+      },
+      {
+        question: "What is a geomagnetic storm?",
+        options: [
+          "A storm on Jupiter",
+          "Disturbances in Earth’s magnetic field due to solar activity",
+          "A sunspot storm",
+          "A thunderstorm in space"
+        ],
+        answer: "Disturbances in Earth’s magnetic field due to solar activity"
+      },
+      {
+        question: "Which of these is a possible effect of space weather on technology?",
+        options: [
+          "GPS errors",
+          "Power grid blackouts",
+          "Satellite damage",
+          "All of these"
+        ],
+        answer: "All of these"
+      },
+      {
+        question: "What are solar flares?",
+        options: [
+          "Explosions on the solar surface releasing energy",
+          "Lunar explosions",
+          "Volcanoes in space",
+          "Solar winds only"
+        ],
+        answer: "Explosions on the solar surface releasing energy"
+      },
+      {
+        question: "Which gas in Earth’s atmosphere helps absorb ultraviolet solar radiation?",
+        options: ["Ozone (O₃)", "Nitrogen (N₂)", "Carbon dioxide (CO₂)", "Helium (He)"],
+        answer: "Ozone (O₃)"
+      },
+      {
+        question: "What is “space weather forecasting”?",
+        options: [
+          "Predicting weather on Mars",
+          "Predicting solar activity and its effects on Earth",
+          "Predicting moon phases",
+          "Predicting comet paths"
+        ],
+        answer: "Predicting solar activity and its effects on Earth"
+      },
+      {
+        question: "Which technology helps protect satellites from solar storms?",
+        options: [
+          "Magnetic shielding",
+          "Insulators only",
+          "No protection possible",
+          "Radio jamming"
+        ],
+        answer: "Magnetic shielding"
+      },
+      {
+        question: "Which of these is a consequence of extreme space weather historically?",
+        options: [
+          "Telegraph failures in 19th century",
+          "Auroras seen closer to equator",
+          "Satellite loss",
+          "All of the above"
+        ],
+        answer: "All of the above"
+      }
+    ];
+
+    let currentQuestion = 0;
+    let score = 0;
+    let userAnswers = [];
+
+    const quizContainer = document.getElementById("quiz");
+    const resultContainer = document.getElementById("result");
+    const mistakesContainer = document.getElementById("mistakes");
+    const animationContainer = document.getElementById("animation");
+
+    function loadQuestion() {
+      const q = quizData[currentQuestion];
+      quizContainer.innerHTML = `
+        <div class="question">
+          <h2>Q${currentQuestion + 1}. ${q.question}</h2>
+          <div class="options">
+            ${q.options.map(opt => `<button onclick="selectAnswer('${opt}')">${opt}</button>`).join('')}
+          </div>
+        </div>
+      `;
+      resultContainer.innerHTML = '';
+      mistakesContainer.innerHTML = '';
+    }
+
+    function selectAnswer(selected) {
+      userAnswers[currentQuestion] = selected;
+      const correct = quizData[currentQuestion].answer;
+      if (selected === correct) {
+        score++;
+      }
+      currentQuestion++;
+      if (currentQuestion < quizData.length) {
+        loadQuestion();
+      } else {
+        showResult();
+      }
+    }
+
+    function showResult() {
+      quizContainer.innerHTML = '';
+      const total = quizData.length;
+      const percent = ((score / total) * 100).toFixed(1);
+      resultContainer.innerHTML = `
+        🎉 You scored <strong>${score}</strong> out of <strong>${total}</strong>.<br>
+        Your percentage: <strong>${percent}%</strong>
+      `;
+
+      // Show which were wrong
+      let wrongHtml = '';
+      quizData.forEach((q, idx) => {
+        if (userAnswers[idx] !== q.answer) {
+          wrongHtml += `
+            <li>
+              Q${idx + 1}: <em>${q.question}</em><br>
+              Your answer: <strong>${userAnswers[idx] || 'No answer'}</strong><br>
+              Correct answer: <strong>${q.answer}</strong>
+            </li>
+          `;
+        }
+      });
+      if (wrongHtml) {
+        mistakesContainer.innerHTML = `
+          <h3>Review Your Mistakes:</h3>
+          <ul>${wrongHtml}</ul>
+        `;
+      } else {
+        mistakesContainer.innerHTML = `<h3>Awesome! You got all correct!</h3>`;
+      }
+
+      // Trigger the animation
+      startStarAnimation(150);
+    }
+
+    function startStarAnimation(count) {
+      for (let i = 0; i < count; i++) {
+        const star = document.createElement('div');
+        star.classList.add('star');
+        const size = Math.random() * 3 + 1;
+        star.style.width = size + 'px';
+        star.style.height = size + 'px';
+        star.style.top = Math.random() * window.innerHeight + 'px';
+        star.style.left = Math.random() * window.innerWidth + 'px';
+        star.style.animation = `twinkle ${2 + Math.random()*2}s infinite, drift ${5 + Math.random()*5}s infinite`;
+        animationContainer.appendChild(star);
+      }
+    }
+
+    // Initial load
+    loadQuestion();
+  </script>
+</body>
+</html>

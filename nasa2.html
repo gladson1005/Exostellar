@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Space Weather Story</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      line-height: 1.6;
+      margin: 0;
+      background: #0a0a23;
+      color: #e0e0f0;
+      padding: 20px;
+    }
+    header {
+      text-align: center;
+      padding: 20px 10px;
+      background: linear-gradient(90deg, #ff7e5f, #feb47b);
+      color: #fff;
+      border-radius: 8px;
+    }
+    h1, h2 {
+      margin-bottom: 0.5em;
+    }
+    section {
+      background: #121240;
+      margin: 20px auto;
+      padding: 20px;
+      border-radius: 10px;
+      max-width: 800px;
+      box-shadow: 0 0 15px #feb47b99;
+    }
+    .character-profile, .solar-flare-story {
+      background: #1b1b4d;
+      border: 1px solid #feb47b;
+      padding: 15px;
+      border-radius: 8px;
+    }
+    ul {
+      margin: 0 0 1em 20px;
+    }
+    footer {
+      text-align: center;
+      margin-top: 40px;
+      font-size: 0.9em;
+      color: #999;
+    }
+  </style>
+</head>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Top Right Go Back Button</title>
+  <style>
+    body {
+      margin: 0;
+      background-color: #1e1e2f;
+      font-family: 'Segoe UI', sans-serif;
+    }
+
+    .go-back-btn {
+      position: fixed;
+      top: 20px;
+      right: 20px;
+      padding: 12px 25px;
+      color: white;
+      text-decoration: none;
+      font-size: 16px;
+      font-weight: bold;
+      background: linear-gradient(45deg, #3f3235, #161515, #1e90ff, #00c9ff);
+      background-size: 400% 400%;
+      border-radius: 30px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      animation: gradientMove 5s ease infinite;
+      z-index: 999;
+    }
+
+    .go-back-btn:hover {
+      transform: scale(1.05);
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.4);
+    }
+
+    @keyframes gradientMove {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Right "Go Back" Button -->
+  <a href="javascript:history.back()" class="go-back-btn">← Go Back</a>
+
+</body>
+</html>
+<body>
+
+<header>
+  <h1>Space Weather and Its Impact on Earth</h1>
+  <p>Exploring space weather through human and cosmic perspectives</p>
+</header>
+
+<section id="definition">
+  <h2>What is Space Weather?</h2>
+  <p>
+    Space weather refers to the environmental conditions in space as influenced by the Sun’s activity,
+    such as solar flares, coronal mass ejections (CMEs), and high-energy particles. These phenomena affect the
+    Earth's magnetosphere, atmosphere, and technological systems.
+  </p>
+</section>
+
+<section id="impacts">
+  <h2>Examples of How Space Weather Impacts Earth</h2>
+  <ul>
+    <li>Disruption of satellite communications and GPS signals.</li>
+    <li>Increased radiation risk to astronauts and high-altitude flights.</li>
+    <li>Power grid disturbances causing blackouts.</li>
+    <li>Enhanced auroras visible near the poles.</li>
+  </ul>
+</section>
+
+<section id="character-profile">
+  <h2>Character Profile: The Space Weather Scientist</h2>
+  <div class="character-profile">
+    <p><strong>Name:</strong> Dr. Maya Patel</p>
+    <p><strong>Age:</strong> 38 years old</p>
+    <p><strong>Occupation:</strong> Space Weather Researcher at a National Observatory</p>
+    <p><strong>Connection to Space Weather:</strong> She studies solar flares and CMEs to predict space weather events that might affect Earth’s technology.</p>
+    <p><strong>Challenges:</strong> Working against time to issue warnings before a solar storm disrupts satellites, power grids, and communication networks.</p>
+
+    <h3>How Space Weather Impacts Dr. Maya’s Life and Work</h3>
+    <p>
+      Dr. Maya's work is high-pressure because accurate predictions can protect millions. During solar storms,
+      she collaborates with engineers and emergency services to prepare for power outages or satellite disruptions.
+      Space weather events sometimes delay her own communications, but the importance of her role motivates her.
+    </p>
+  </div>
+</section>
+
+<section id="solar-flare-story">
+  <h2>Story from the Perspective of a Solar Flare</h2>
+  <div class="solar-flare-story">
+    <h3>Definition</h3>
+    <p>A solar flare is a sudden, intense burst of radiation and energy from the Sun's surface, caused by magnetic activity.</p>
+
+    <h3>Meet "Flareon" the Solar Flare</h3>
+    <p><strong>Personality:</strong> Energetic, impulsive, and powerful but unaware of the chaos it causes on Earth.</p>
+    <p><strong>Purpose:</strong> Flareon doesn’t travel to Earth on purpose; it's driven by solar magnetic forces erupting outward.</p>
+
+    <h3>Flareon's Journey to Earth</h3>
+    <p>
+      As Flareon bursts forth from the Sun, it races across space, passing by satellites and the International Space Station,
+      disrupting radio waves and GPS signals. When Flareon collides with Earth’s magnetic field, it creates dazzling auroras but
+      also challenges power grids and communications.
+    </p>
+
+    <h3>Impact on Earth</h3>
+    <ul>
+      <li>Interrupts satellite communication.</li>
+      <li>Causes potential power blackouts.</li>
+      <li>Enhances auroras in polar skies.</li>
+      <li>Triggers radiation warnings for astronauts and pilots.</li>
+    </ul>
+  </div>
+</section>
+
+<footer>
+  <p>&copy; 2025 Space Weather Stories</p>
+</footer>
+
+</body>
+</html>

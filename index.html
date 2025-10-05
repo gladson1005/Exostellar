@@ -1,0 +1,419 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Stellar Stories — Maya & the Space Weather</title>
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg1:#041026; --bg2:#062545; --accent:#ffd24d; --cyan:#59e0ff; --glass: rgba(255,255,255,0.04);
+    --card-grad: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+    --radius:16px;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:Rubik,system-ui,Arial;background:linear-gradient(180deg,var(--bg1),var(--bg2));color:#eafcff;min-height:100vh}
+  header{display:flex;align-items:center;justify-content:space-between;padding:14px 20px;border-bottom:1px solid rgba(255,255,255,0.03)}
+  .brand{display:flex;gap:12px;align-items:center}
+  .logo {
+  /* Set equal width and height for a perfect circle, e.g., 60px */
+  width: 60px;
+  height: 60px; 
+  /* Creates the circular shape */
+  border-radius: 50%;
+  /* Use the correct uploaded image file name */
+  background: url("assets/img/ex1.png");
+  /* Crucial: ensures the image covers the entire 60x60 area */
+  background-size: cover; 
+  /* Centers the image within the element */
+  background-position: center; 
+  /* Your existing box-shadow */
+  box-shadow: 0 8px 30px rgba(255, 140, 20, 0.12);
+}
+  nav{display:flex;gap:8px;flex-wrap:wrap}
+  nav button{background:transparent;border:0;padding:8px 12px;color:rgba(255,255,255,0.85);cursor:pointer;border-radius:10px;font-weight:600}
+  nav button.active{background:var(--glass);color:var(--accent)}
+  .container{max-width:1150px;margin:28px auto;padding:0 16px}
+  .page{display:block}
+  .hidden{display:none}
+  .hero{display:grid;grid-template-columns:1fr 420px;gap:18px;align-items:center}
+  @media(max-width:980px){.hero{grid-template-columns:1fr}}
+  .card{background:var(--card-grad);padding:18px;border-radius:var(--radius);box-shadow:0 10px 30px rgba(2,6,20,0.6)}
+  h1{margin:0;font-size:28px;color:var(--accent)}
+  p.lead{margin-top:10px;color:rgba(255,255,255,0.9);line-height:1.45}
+  .starfield{position:relative;border-radius:14px;overflow:hidden;height:320px}
+  .stars{position:absolute;inset:0;background-image:radial-gradient(circle, rgba(255,255,255,0.06) 1px, transparent 2px);background-size:18px 18px;opacity:0.7;animation:move 60s linear infinite}
+  .stars.s2{background-size:36px 36px;opacity:0.35;animation:move 120s linear infinite reverse}
+  @keyframes move{from{transform:translateY(0)}to{transform:translateY(-2000px)}}
+  /* sun, aurora, cme */
+  .sun{position:absolute;left:12%;top:12%;width:120px;height:120px;border-radius:50%;background:radial-gradient(circle at 30% 30%, #fff6d1,#ffd24d 30%,#ff8a3d 70%);box-shadow:0 0 60px rgba(255,130,50,0.35);transform-origin:center;animation:pulse 2.6s ease-in-out infinite}
+  @keyframes pulse{0%{transform:scale(0.98)}50%{transform:scale(1.06)}100%{transform:scale(0.98)}}
+  .cme{position:absolute;width:84px;height:84px;border-radius:50%;left:18%;top:160px;background:radial-gradient(circle,#ffd8b8,#ff9a4d);box-shadow:0 0 28px rgba(255,140,60,0.5)}
+  .cme.fly{animation:fly 6.6s linear forwards}
+  @keyframes fly{0%{transform:translate(0,0) scale(1)}60%{transform:translate(460px,90px) scale(1.1)}100%{transform:translate(820px,200px) scale(1.2)}}
+  .aurora{position:absolute;left:0;right:0;bottom:18%;height:120px;pointer-events:none;opacity:0;transition:opacity .8s ease}
+  .aurora.show{opacity:1}
+  .aurora .band{position:absolute;left:-10%;right:-10%;height:140px;border-radius:20px;filter:blur(14px);background:linear-gradient(90deg,#63e9ff,#9ef2ff,#bff7ff);animation:float 6s ease-in-out infinite}
+  @keyframes float{0%{transform:translateY(22px)}50%{transform:translateY(-6px)}100%{transform:translateY(22px)}}
+  /* story slider */
+  .story-slider{display:flex;gap:14px;align-items:center}
+  .story-slide{min-width:320px;padding:14px;border-radius:12px;background:linear-gradient(180deg,rgba(255,255,255,0.02),transparent);transition:transform .35s;box-shadow:0 10px 30px rgba(2,6,23,0.4)}
+  .story-slide img{width:100%;border-radius:10px}
+  .controls{display:flex;gap:8px;margin-top:12px}
+  .btn{padding:10px 14px;border:0;border-radius:12px;cursor:pointer;font-weight:700;background:linear-gradient(180deg,var(--cyan),#05a6cd);color:#002b33}
+  .btn.secondary{background:transparent;color:#cfefff;border:1px solid rgba(255,255,255,0.06)}
+  /* impacts grid */
+  .impacts{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:12px}
+  @media(max-width:980px){.impacts{grid-template-columns:repeat(2,1fr)}}
+  @media(max-width:620px){.impacts{grid-template-columns:1fr}}
+  .impact{padding:12px;border-radius:12px;background:linear-gradient(180deg,rgba(255,255,255,0.01),transparent);display:flex;gap:12px;align-items:center}
+  .impact .icon{font-size:26px;background:rgba(255,255,255,0.02);padding:8px;border-radius:8px}
+  /* data viz */
+  .viz{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
+  @media(max-width:880px){.viz{grid-template-columns:1fr}}
+  canvas{background:linear-gradient(180deg,rgba(255,255,255,0.02),transparent);padding:12px;border-radius:12px;width:100%!important;height:260px!important}
+  .muted{color:rgba(255,255,255,0.72);font-size:14px}
+  footer{padding:18px;color:rgba(255,255,255,0.45);text-align:center;margin-top:18px}
+  .small{font-size:13px;color:rgba(255,255,255,0.72)}
+  /* tiny UI polish */
+  .badge{display:inline-block;padding:6px 10px;background:rgba(255,255,255,0.03);border-radius:999px;font-weight:700;color:var(--accent)}
+</style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      
+      <div class="logo" aria-hidden="true"></div>
+      <div>
+        <div style="font-weight:700">Stellar Stories</div>
+        <div class="small">Maya's Aurora Adventure — Space Weather Explained</div>
+      </div>
+    </div>
+    <nav aria-label="Main">
+      <button class="active" data-page="home">Home</button>
+      <button data-page="nasa11.html"  onclick="window.location.href='nasa11.html'">Story</button>
+      <button data-page="science">Science</button>
+      <button data-page="nasa11.html"onclick="window.location.href='nasa1.html'">Impacts</button>
+      <button data-page="nasa2.html"onclick="window.location.href='nasa2.html'">About</button>
+      <button data-page="nasa7.html"onclick="window.location.href='nasa7.html'">Image</button>
+       <button data-page="nasa4.html"onclick="window.location.href='nasa4.html'">Ouiz</button>
+      <button data-page="nasa5.html"onclick="window.location.href='nasa5.html'">Game</button>
+    </nav>
+  </header>
+
+  <main class="container" role="main">
+
+    <!-- HOME -->
+    <section id="page-home" class="page">
+      <div class="hero">
+        <div class="card">
+          <h1>Maya & the Sky Lights</h1>
+          <p class="lead">Meet <strong>Maya</strong>, a young photographer who travels north to photograph auroras. She teaches us how the Sun makes both beauty and change — and how communities prepare when space weather comes to visit.</p>
+
+          <div style="display:flex;gap:12px;margin-top:14px;flex-wrap:wrap">
+            <div class="card" style="flex:1;min-width:220px">
+              <div class="small">Quick idea</div>
+              <div class="muted" style="margin-top:8px">Space weather is made of particles and magnetic fields from the Sun. Sometimes it's gentle light; sometimes it nudges our technologies.</div>
+            </div>
+
+            <div class="card" style="width:220px">
+              <div class="small">Try this</div>
+              <div style="margin-top:8px" class="muted">Go to <strong>Story</strong> to follow Maya; use <strong>Data</strong> to see charts that explain the Sun's cycle and why impacts change with time.</div>
+            </div>
+          </div>
+
+          <div style="margin-top:16px" class="card">
+            <div style="height:320px;position:relative" class="starfield" aria-hidden="true">
+              <div class="stars"></div>
+              <div class="stars s2"></div>
+              <div class="sun" title="The Sun"></div>
+              <div class="cme" id="homeCME" title="CME (click me)"></div>
+              <div class="aurora" id="homeAurora"><div class="band"></div></div>
+            </div>
+            <div class="small" style="margin-top:8px">Click the orange sun/cloud (CME) to make it fly — the aurora will appear when it nears Earth.</div>
+          </div>
+        </div>
+
+        <aside class="card">
+          <h3 class="small">Maya (photographer)</h3>
+          <img src="assets\img\maya.jpg" alt="photographer" style="width:100%;border-radius:10px;margin-top:8px">
+          <div class="muted" style="margin-top:10px">Maya uses a camera, a notebook, and maps of aurora forecasts. She listens to scientists and respects safety when storms happen.</div>
+          <div style="margin-top:12px">
+            <button class="btn"onclick="window.location.href='nasa11.html'" >Read Maya's Story</button>
+            
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- STORY -->
+    <section id="page-story" class="page hidden" aria-hidden="true">
+      <div class="card">
+        <h2>Story — Maya the Photographer (first person)</h2>
+        <p class="lead" id="storyIntro">"My name is Maya. When the Sun sends glowing sparks, the night sky writes with colors. I pack my camera and a hot thermos — let's chase lights!"</p>
+
+        <div style="margin-top:12px">
+          <div class="story-slider" id="storySlider">
+            <div class="story-slide" data-index="0">
+              <img src="https://upload.wikimedia.org/wikipedia/commons/5/5e/Aurora_borealis_in_Finland.jpg" alt="aurora 1">
+              <h4>Chapter 1 — The Call</h4>
+              <p>Maya sees a space weather alert. Scientists say a CME is on its way. She checks the forecast and packs warm clothes.</p>
+            </div>
+            <div class="story-slide" data-index="1">
+              <img src="https://upload.wikimedia.org/wikipedia/commons/9/95/Coronal_mass_ejection_September_2012.jpg" alt="CME">
+              <h4>Chapter 2 — The Journey</h4>
+              <p>Driving north, Maya watches the sky. The Sun's particles travel across space like wind in the sea — sometimes fast, sometimes slow.</p>
+            </div>
+            <div class="story-slide" data-index="2">
+              <img src="https://upload.wikimedia.org/wikipedia/commons/5/57/Earth%2C_space_weather.jpg" alt="earth">
+              <h4>Chapter 3 — The Meeting</h4>
+              <p>As particles meet Earth's protective shield, they create dancing lights. Maya snaps photos, but she remembers radio warnings and listens to the forecast.</p>
+            </div>
+            <div class="story-slide" data-index="3">
+              <img src="https://upload.wikimedia.org/wikipedia/commons/1/17/Power_lines.jpg" alt="power lines">
+              <h4>Chapter 4 — Community</h4>
+              <p>Maya learns how power operators and pilots prepare. She sees how different people are affected — and how teamwork keeps communities safe.</p>
+            </div>
+          </div>
+
+          <div class="controls">
+            <button class="btn" id="prevSlide">◀ Prev</button>
+            <button class="btn" id="nextSlide">Next ▶</button>
+            <button class="btn secondary" id="narrateBtn">Play Narration</button>
+          </div>
+
+          <div style="margin-top:12px" class="muted">Tip: Use narration for classroom reading. The narration uses the browser's speech voice (Web Speech API).</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SCIENCE -->
+    <section id="page-science" class="page hidden" aria-hidden="true">
+      <div class="card">
+        <h2>Science — How Space Weather Works (simple & visual)</h2>
+        <p class="lead">Space weather comes from the Sun's magnetic energy. When magnetic lines tangle and snap, energy is released as <strong>solar flares</strong> and <strong>CMEs</strong>. The solar wind carries particles to Earth, where they interact with our magnetic field and atmosphere.</p>
+
+        <div style="display:grid;grid-template-columns:1fr 320px;gap:12px;margin-top:12px">
+          <div class="card">
+            <h4>Visual: Sun → CME → Earth</h4>
+            <div style="height:220px;position:relative" class="starfield" aria-hidden="true">
+              <div class="stars"></div><div class="stars s2"></div>
+              <div class="sun" style="left:6%;top:20%;width:90px;height:90px"></div>
+              <svg viewBox="0 0 600 200" style="position:absolute;left:80px;top:12%;width:78%;height:160px">
+                <defs>
+                  <linearGradient id="g" x1="0" x2="1"><stop offset="0" stop-color="#ffd8b8"/><stop offset="1" stop-color="#ff8a3d"/></linearGradient>
+                </defs>
+                <path d="M30 160 C 140 90 260 230 380 160 S 540 90 570 160" stroke="url(#g)" stroke-width="18" fill="none" stroke-linecap="round"/>
+              </svg>
+              <div class="aurora" style="bottom:12%"><div class="band"></div></div>
+            </div>
+            <div class="muted" style="margin-top:8px">The shape above shows how a CME can push through space toward Earth.</div>
+          </div>
+
+          <div class="card">
+            <h4>Short Q&A</h4>
+            <div style="margin-top:8px" class="muted">
+              <strong>Q:</strong> Do auroras hurt people?<br>
+              <strong>A:</strong> No — auroras are beautiful light caused by particles in the upper atmosphere. The particles that create auroras are mostly blocked for people on the ground.<br><br>
+              <strong>Q:</strong> Can space weather break things?<br>
+              <strong>A:</strong> It can cause problems for satellites, GPS, radio, and power equipment — which is why scientists monitor it.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- IMPACTS -->
+    <section id="page-impacts" class="page hidden" aria-hidden="true">
+      <div class="card">
+        <h2>Impacts — What Communities Experience</h2>
+        <p class="lead">Below are short, classroom-friendly descriptions of how different groups are affected and what steps they take.</p>
+
+        <div class="impacts">
+          <div class="impact"><div class="icon">🚜</div><div><strong>Farmers</strong><div class="muted">GPS guidance can become less accurate. Farmers double-check maps and use extra visual or manual checks.</div></div></div>
+          <div class="impact"><div class="icon">✈️</div><div><strong>Pilots</strong><div class="muted">High-latitude flights sometimes reroute to avoid radio black spots and increased radiation exposure at altitude.</div></div></div>
+          <div class="impact"><div class="icon">👩‍🚀</div><div><strong>Astronauts</strong><div class="muted">Outside Earth's magnetosphere, crews move to shielded areas during strong storms.</div></div></div>
+          <div class="impact"><div class="icon">⚡</div><div><strong>Power operators</strong><div class="muted">Engineers monitor transformers & may change line load to prevent damage from geomagnetically induced currents.</div></div></div>
+          <div class="impact"><div class="icon">🛰️</div><div><strong>Satellite teams</strong><div class="muted">Satellites can experience charging, errors, or orbit changes; teams put them into safe mode when needed.</div></div></div>
+          <div class="impact"><div class="icon">🌈</div><div><strong>General public</strong><div class="muted">Mostly benefits (aurora viewing) — sometimes notices radio or GPS disruptions.</div></div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- DATA -->
+    <section id="page-data" class="page hidden" aria-hidden="true">
+      <div class="card">
+        <h2>Data — Visual Stories with Charts</h2>
+        <p class="lead">Use these simplified charts to see how the Sun's activity changes and which communities are most affected during strong storms.</p>
+
+        <div class="viz">
+          <div>
+            <h4 class="small">Solar Cycle (example)</h4>
+            <canvas id="chartCycle"></canvas>
+            <div class="muted">Years vs. relative activity. Peaks indicate more sunspots and more chance of strong space weather.</div>
+          </div>
+
+          <div>
+            <h4 class="small">Impact Severity (interactive)</h4>
+            <canvas id="chartImpact"></canvas>
+            <div style="margin-top:8px" class="muted">Use the dropdown to view severity for <em>Minor</em>, <em>Moderate</em>, and <em>Severe</em> storms.</div>
+            <div style="margin-top:8px">
+              <select id="severitySelect" style="padding:8px;border-radius:8px;border:0;background:rgba(255,255,255,0.03);color:#eafcff">
+                <option value="minor">Minor</option>
+                <option value="moderate" selected>Moderate</option>
+                <option value="severe">Severe</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <div style="margin-top:12px" class="card">
+          <h4 class="small">How to read charts (tips for class)</h4>
+          <ol>
+            <li>Look where the line goes up — more activity.</li>
+            <li>For impacts — higher bars mean more likely or stronger effects.</li>
+            <li>Discuss: which group would you protect first? Why?</li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- GLOSSARY -->
+    <section id="page-glossary" class="page hidden" aria-hidden="true">
+      <div class="card">
+        <h2>Glossary & Teacher Resources</h2>
+        <p class="lead">Short definitions and links to learn more.</p>
+
+        <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:12px">
+          <div class="card"><strong>Solar flare</strong><div class="muted" style="margin-top:6px">Sudden brightening on the Sun from released magnetic energy.</div></div>
+          <div class="card"><strong>Coronal Mass Ejection (CME)</strong><div class="muted" style="margin-top:6px">A large cloud of solar plasma and magnetic field that can travel toward Earth.</div></div>
+          <div class="card"><strong>Aurora</strong><div class="muted" style="margin-top:6px">Glowing lights in the upper atmosphere caused by energetic particles.</div></div>
+          <div class="card"><strong>Geomagnetic storm</strong><div class="muted" style="margin-top:6px">When Earth's magnetic field is disturbed by incoming solar activity.</div></div>
+        </div>
+
+        <div style="margin-top:12px" class="muted">Further reading (teacher resources): NASA space weather pages and NOAA SWPC are fantastic starting points for updated forecasts and classroom material.</div>
+      </div>
+    </section>
+
+  </main>
+
+ 
+
+  <!-- Chart.js -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+  <script>
+    // Simple SPA navigation
+    const navBtns = document.querySelectorAll('nav button');
+    const pages = document.querySelectorAll('.page');
+    navBtns.forEach(btn=>{
+      btn.addEventListener('click', ()=>{
+        document.querySelector('nav button.active').classList.remove('active');
+        btn.classList.add('active');
+        const pageId = 'page-' + btn.dataset.page;
+        pages.forEach(p=>{
+          if(p.id === pageId){ p.classList.remove('hidden'); p.removeAttribute('aria-hidden'); } else { p.classList.add('hidden'); p.setAttribute('aria-hidden','true'); }
+        });
+        window.scrollTo({top:0,behavior:'smooth'});
+      });
+    });
+
+    // Home interactions: fly CME -> show aurora
+    const homeCME = document.getElementById('homeCME');
+    const homeAurora = document.getElementById('homeAurora');
+    homeCME.addEventListener('click', ()=>{
+      homeCME.classList.remove('fly');
+      void homeCME.offsetWidth;
+      homeCME.classList.add('fly');
+      setTimeout(()=>{ homeAurora.classList.add('show'); }, 4800);
+      setTimeout(()=>{ homeAurora.classList.remove('show'); }, 14000);
+    });
+
+    // Story slider + narration (Web Speech)
+    const slides = Array.from(document.querySelectorAll('.story-slide'));
+    let slideIndex = 0;
+    function showSlide(i){
+      slideIndex = i;
+      slides.forEach((s,idx)=> s.style.transform = (idx===i)?'scale(1.02)':'scale(0.96)' );
+      slides.forEach((s,idx)=> s.style.opacity = (Math.abs(idx-i)<=1)?'1':'0.45' );
+    }
+    document.getElementById('nextSlide').addEventListener('click', ()=> showSlide(Math.min(slideIndex+1,slides.length-1)));
+    document.getElementById('prevSlide').addEventListener('click', ()=> showSlide(Math.max(slideIndex-1,0)));
+    showSlide(0);
+
+    // Narration: speak current slide text
+    const synth = window.speechSynthesis;
+    function speakText(text){
+      if(!synth) return alert('Speech not supported in this browser.');
+      synth.cancel();
+      const utter = new SpeechSynthesisUtterance(text);
+      utter.rate = 0.95; utter.pitch = 1.05; utter.lang = 'en-US';
+      synth.speak(utter);
+    }
+    document.getElementById('narrateBtn').addEventListener('click', ()=>{
+      const s = slides[slideIndex];
+      const heading = s.querySelector('h4').innerText;
+      const p = s.querySelector('p').innerText;
+      speakText(heading + '. ' + p);
+    });
+    document.getElementById('playAudioBtn').addEventListener('click', ()=> {
+      // quick narration of the intro text
+      const t = document.getElementById('storyIntro').innerText;
+      speakText(t);
+      // also jump to story page for convenience
+      document.querySelector('nav button[data-page="story"]').click();
+    });
+    document.getElementById('startStoryBtn').addEventListener('click', ()=> document.querySelector('nav button[data-page="story"]').click());
+
+    // Chart data (simplified, classroom-friendly)
+    const years = [2006,2007,2008,2009,2010,2011,2012,2013,2014,2015,2016,2017,2018,2019,2020,2021,2022,2023,2024];
+    const sunspotSample = [12,8,6,4,20,35,80,120,170,150,90,70,40,20,10,20,60,85,120]; // illustrative only
+
+    const ctx = document.getElementById('chartCycle').getContext('2d');
+    const chartCycle = new Chart(ctx, {
+      type:'line',
+      data:{ labels: years, datasets:[{ label:'Relative Solar Activity', data: sunspotSample, fill:true, tension:0.3, backgroundColor:'rgba(89,224,255,0.12)', borderColor:'rgba(89,224,255,1)', pointRadius:3 }]},
+      options:{ responsive:true, plugins:{legend:{display:false}}, scales:{x:{title:{display:true,text:'Year'}}, y:{title:{display:true,text:'Activity (relative)'}}}}
+    });
+
+    // Impact chart with interactive severity
+    const labels = ['Farmers','Pilots','Astronauts','Power Grid','Satellites','Public'];
+    const severitySets = {
+      minor: [2,2,4,3,4,2],
+      moderate: [4,5,8,7,8,3],
+      severe: [7,8,10,9,9,5]
+    };
+    const ctx2 = document.getElementById('chartImpact').getContext('2d');
+    const chartImpact = new Chart(ctx2, {
+      type:'bar',
+      data:{ labels, datasets:[{ label:'Impact severity (1-10)', data: severitySets.moderate, backgroundColor:'rgba(255,204,51,0.95)'}]},
+      options:{responsive:true, plugins:{legend:{display:false}}, scales:{y:{beginAtZero:true,max:10}}}
+    });
+    document.getElementById('severitySelect').addEventListener('change', (e)=>{
+      chartImpact.data.datasets[0].data = severitySets[e.target.value];
+      chartImpact.update();
+    });
+
+    // Keyboard navigation: left/right cycles pages
+    window.addEventListener('keydown',(e)=>{
+      if(e.key==='ArrowRight' || e.key==='ArrowLeft'){
+        const idx = [...navBtns].findIndex(b=>b.classList.contains('active'));
+        let next = idx;
+        if(e.key==='ArrowRight') next = Math.min(navBtns.length-1, idx+1);
+        if(e.key==='ArrowLeft') next = Math.max(0, idx-1);
+        navBtns[next].click();
+      }
+      if(e.key===' '){ // play/pause narration quick
+        e.preventDefault();
+        speakText('This is a short narration test from Stellar Stories: Maya the Photographer. Use the Story page to hear full chapters.');
+      }
+    });
+
+    // Accessibility: focus outlines
+    document.addEventListener('keyup', (e)=>{ if(e.key==='Tab') document.documentElement.style.scrollBehavior='smooth'; });
+
+  </script>
+</body>
+</html>
+
+

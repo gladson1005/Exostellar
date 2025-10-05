@@ -1,0 +1,214 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Stellar Stories Gallery</title>
+  <style>
+    /* Reset and Base */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background: linear-gradient(-45deg, #0d0d1f, #1a1a3d, #2e2e50, #1b1b2e);
+      background-size: 400% 400%;
+      animation: spaceBackground 20s ease infinite;
+      min-height: 100vh;
+      padding: 40px 20px;
+      color: #fff;
+    }
+
+    @keyframes spaceBackground {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    h1 {
+      text-align: center;
+      font-size: 2.5em;
+      margin-bottom: 40px;
+      text-shadow: 0 0 10px rgba(255, 255, 255, 0.2);
+    }
+
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 20px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .gallery-item {
+      overflow: hidden;
+      border-radius: 10px;
+      box-shadow: 0 0 15px rgba(0,0,0,0.4);
+      transition: transform 0.3s ease;
+      background-color: #000;
+    }
+
+    .gallery-item img {
+      width: 100%;
+      height: auto;
+      display: block;
+      transition: transform 0.5s ease, filter 0.3s ease;
+    }
+
+    .gallery-item:hover img {
+      transform: scale(1.1);
+      filter: brightness(1.2);
+    }
+
+    .caption {
+      padding: 12px;
+      font-size: 14px;
+      text-align: center;
+      color: #ccc;
+    }
+  </style>
+</head>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Top Right Go Back Button</title>
+  <style>
+    body {
+      margin: 0;
+      background-color: #1e1e2f;
+      font-family: 'Segoe UI', sans-serif;
+    }
+
+    .go-back-btn {
+      position: fixed;
+      top: 20px;
+      right: 20px;
+      padding: 12px 25px;
+      color: white;
+      text-decoration: none;
+      font-size: 16px;
+      font-weight: bold;
+      background: linear-gradient(45deg, #3f3235, #161515, #1e90ff, #00c9ff);
+      background-size: 400% 400%;
+      border-radius: 30px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      animation: gradientMove 5s ease infinite;
+      z-index: 999;
+    }
+
+    .go-back-btn:hover {
+      transform: scale(1.05);
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.4);
+    }
+
+    @keyframes gradientMove {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Right "Go Back" Button -->
+  <a href="javascript:history.back()" class="go-back-btn">← Go Back</a>
+
+</body>
+</html>
+<body>
+
+  <h1>🌠 Explore Space Weather</h1>
+
+  <div class="gallery">
+    <!-- Image 1 -->
+    <div class="gallery-item">
+      <img src="https://science.nasa.gov/wp-content/uploads/2023/04/orion-nebula-xlarge_web-jpg.webp?resize=1024,1024" alt="Nebula">
+      <div class="caption"><U><h2>Dancing Nebula in Orion</h2></U>Believed to be the cosmic fire of creation by the Maya of Mesoamerica, M42 blazes brightly in the constellation Orion. Popularly called the Orion Nebula, this stellar nursery has been known to many different cultures throughout human history. The nebula is only 1,500 light-years away, making it the closest large star-forming region to Earth and giving it a relatively bright apparent magnitude of 4. Because of its brightness and prominent location just below Orion’s belt, M42 can be spotted with the naked eye, while offering an excellent peek at stellar birth for those with telescopes. It is best observed during January.
+
+</div>
+    </div>
+
+    <!-- Image 2 -->
+    <div class="gallery-item">
+      <img src="https://imgs.search.brave.com/DdE-fkzWAQVIbfXW2JfaUdwyw-WpeiyxgGZjt01hUWQ/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly93d3cu/bmFzYS5nb3Yvd3At/Y29udGVudC91cGxv/YWRzLzIwMjMvMDMv/aXNzMDY1ZTQ3MzI1/My0xLmpwZz93PTEw/NDE" alt="Aurora">
+      <div class="caption"><h2><u>Aurora over Earth</u></h2>Auroras are a permanent and dynamic light display in Earth's upper atmosphere, primarily visible near the polar regions, caused by the interaction of charged particles from the Sun with Earth's magnetosphere and atmospheric gases.
+ These phenomena occur nearly every night, with their intensity and geographic reach varying based on solar activity, such as solar flares and coronal mass ejections, which can expand the auroral ovals to lower latitudes.
+
+Auroras are caused by energetic charged particles from the solar wind being guided by Earth's magnetic field into the upper atmosphere, where they collide with oxygen and nitrogen atoms, causing them to emit light.
+The most common auroras appear as green curtains or arcs, resulting from oxygen atoms at altitudes of 100–300 km, while red auroras occur at higher altitudes above 300 km, and blue or purple hues come from nitrogen molecules at lower altitudes.
+</div>
+    </div>
+
+    <!-- Image 3 -->
+    <div class="gallery-item">
+      <img src="https://imgs.search.brave.com/BIxoE7RqWzCBxon7aqdJxbHTX6EDS7SLnp8vr3GFWW0/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly9zdGFy/d2Fsay5zcGFjZS9n/YWxsZXJ5L2ltYWdl/cy93YXRjaC1zaG9v/dGluZy1zdGFycy1p/bi1zZXB0ZW1iZXIt/MjAyMS8xOTIweDEw/ODAuanBn" alt="Meteor Shower">
+      <div class="caption"><h2><u>Meteor Shower - September Sky</u></h2>The September 2025 sky features several meteor showers, with the Daytime Sextantids peaking on September 27 and the September Epsilon Perseids reaching their peak on September 9. The Aurigids, which peaked on September 1, were the first of the month's showers. The Chi Cygnid meteor shower is expected to peak between September 13 and 15, offering a modest display with slower-moving meteors visible in the early evening.
+
+Daytime Sextantids (September 27): This shower reaches its peak on September 27, 2025, with a nominal zenithal hourly rate (ZHR) of 5 meteors per hour.
+ The radiant is located in the constellation Sextans, close to the Sun, making the shower visible only shortly before dawn.
+ Observers should look for meteors around 4-5 a.m. local time when the Sun is not blocking the view.
+ The Moon will be in a first quarter phase at the peak, providing minimal interference.</div>
+    </div>
+
+    <!-- Image 4 -->
+    <div class="gallery-item">
+      <img src="https://imgs.search.brave.com/KFlv_mQaeSOsc02HoXIGTab3wkbBxMXZSDS3gSYmFio/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly9tZWRp/YS5pc3RvY2twaG90/by5jb20vaWQvMTgw/OTkxNjI3NC9waG90/by90aGUtaHViYmxl/LXNwYWNlLXRlbGVz/Y29wZS1vbi1vcmJp/dC1vZi1lYXJ0aC1w/bGFuZXQtc3BhY2Ut/b2JzZXJ2YXRvcnkt/cmVzZWFyY2gtZWxl/bWVudHMtb2YuanBn/P3M9NjEyeDYxMiZ3/PTAmaz0yMCZjPW9a/dS1uclp0WW1FeWcy/T1hESks1cXFoSDgw/WWZmY2Jiekcxbjdn/NHR2T1U9" alt="Telescope View">
+      <div class="caption"><h2><u>Through the Eyes of Hubble</u></h2>The Hubble Space Telescope, launched in 1990, has fundamentally transformed our understanding of the universe, providing unprecedented views of cosmic phenomena from star formation to distant galaxies.
+ Its 35th anniversary in 2025 was celebrated with the release of new images highlighting its enduring legacy in astronomy and public engagement.Through the Eyes of Hubble: The Birth, Life and Violent Death of Stars: Written by Robert Naeye, this book uses 100 color images from Hubble to explore the lifecycle of stars, from their formation in nebulae to their violent deaths as supernovae.
+ It is designed to be accessible to a general audience, using clear language and analogies to explain complex astrophysical concepts without equations.</div>
+    </div>
+
+    <!-- Image 5 -->
+    <div class="gallery-item">
+      <img src="https://imgs.search.brave.com/M56KjegNsH2IWDXQiyHFGL2jde0vyBx1h3HkYyIcbbI/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly90My5m/dGNkbi5uZXQvanBn/LzEzLzAyLzIzLzU4/LzM2MF9GXzEzMDIy/MzU4NjVfZExaRXBJ/eU9GZkNZU3RHZlB0/cjc0YUU2MXRPU3FL/aFEuanBn" alt="Galaxy">
+      <div class="caption"><h2><u>Galaxy Spiral in Deep Space</u></h2>Recent observations from the Hubble Space Telescope reveal the intricate structure of the Whirlpool Galaxy (Messier 51), a grand-design spiral galaxy located approximately 31 million light-years away in the constellation Canes Venatici.
+ Its prominent, winding arms are not static structures but dynamic regions of intense star formation, compressed by tidal forces from a smaller companion galaxy, NGC 5195, which is currently passing behind it.
+ These arms are composed of long lanes of stars, gas, and dust, and their striking appearance is a hallmark of grand-design spirals, where the spiral structure is clearly defined and persistent.
+
+The Whirlpool Galaxy (M51) is a prime example of a grand-design spiral galaxy, characterized by its well-defined, sweeping arms that are actively forming new stars.
+The prominent spiral structure of M51 is likely enhanced by the gravitational interaction with its smaller companion galaxy, NGC 5195, which is tugging on the arm and triggering star formation.</div>
+    </div>
+
+    <!-- Add More Images Below -->
+    <div class="gallery-item">
+      <img src="https://imgs.search.brave.com/rXQbYfv09i5EMGVKftK2PUrAQCDMA05HQJgwl_fbqjU/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly9sdXhl/YWR2ZW50dXJldHJh/dmVsZXIuY29tL3dw/LWNvbnRlbnQvdXBs/b2Fkcy8yMDE1LzA4/L0x1eGUtQWR2ZW50/dXJlLVRyYXZlbGVy/LUljZWxhbmQtTXl2/YXRuLU5vcnRoZXJu/LUxpZ2h0cy00Lmpw/Zw" alt="Northern Lights">
+      <div class="caption"><h2><u>Northern Lights in Iceland</u></h2>The Northern Lights, or aurora borealis, are visible in Iceland from late August to mid-April, with the peak viewing season occurring between September and March when the nights are long and dark.
+ The best time to see them is during winter, particularly around the equinoxes in September and March, when solar activity is stronger and the magnetic field of the solar wind is optimally aligned with Earth.
+ Although the lights can appear throughout the year, they are impossible to see during the summer months due to the Midnight Sun, which results in nearly constant daylight.
+ The next solar maximum, which could enhance aurora activity, is predicted to begin in 2025.
+
+To maximize your chances, it is recommended to travel to areas with minimal light pollution, such as Thingvellir National Park, the Reykjanes Peninsula, or the Snaefellsnes Peninsula, and to use an aurora forecast app to monitor solar activity and cloud cover.
+ Guided tours, which typically run from 9 PM to 2 AM and last 3-5 hours, are a popular option, especially for those unfamiliar with driving in the dark or dealing with unpredictable weather.</div>
+    </div>
+
+    <div class="gallery-item">
+      <img src="https://imgs.search.brave.com/bayGlU-TgVRC2ANl0lDptq8cbZ--GrMB7gHWk91kOxc/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly9zdnMu/Z3NmYy5uYXNhLmdv/di92aXMvYTAxMDAw/MC9hMDE0NTAwL2Ew/MTQ1ODgvWF9GbGFy/ZV9NYXlfOF8yMDI0/XzEzMS0xNzFfcmVk/X2Nyb3AyLmpwZw" alt="Solar Flare">
+      <div class="caption"><h2><u>Solar Flare Captured by NASA</u></h2>NASA captured an intense X-class solar flare on June 17, 2025, which peaked at 5 p.m. EDT. The event, observed by the Solar Dynamics Observatory (SDO), was visible as a bright flash at the center of the sun, with the flare's heat causing it to appear luminous in the image.
+ This powerful eruption, the most recent documented by NASA, is part of an active period of solar activity during Solar Cycle 25, which has seen several significant flares and associated coronal mass ejections (CMEs) that can disrupt technology on Earth.
+
+June 17, 2025: X-Class Solar Flare
+NASA's Solar Dynamics Observatory captured an X-class solar flare on June 17, 2025, peaking at 5 p.m. EDT. The flare, visible as a bright flash in the center of the sun, was imaged using extreme ultraviolet light, colorized in teal to highlight the intense heat.
+ Such flares can disrupt radio communications, power grids, and navigation signals, and pose risks to spacecraft and astronauts.</div>
+    </div>
+
+    <div class="gallery-item">
+      <img src="https://imgs.search.brave.com/JwYNIKZBXkYMjwJ6CAvvG9Ip-mKNOcKei-4mYzswqoo/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly90My5m/dGNkbi5uZXQvanBn/LzAyLzM1LzIzLzY4/LzM2MF9GXzIzNTIz/NjgwMV8zS0lxdHdK/S0pUTHdJM1NOenhB/ODhXNVYzQ1NZaHBn/Yi5qcGc" alt="Moon">
+      <div class="caption"><h2><u>Surface of the Moon</u></h2>The surface of the Moon is characterized by a stark contrast between its near side and far side, with the near side dominated by dark, low-lying plains called maria and the far side being more heavily cratered with fewer maria.
+ The maria, which cover about 15% of the lunar surface, are vast, flat regions formed by ancient volcanic activity where lava flows filled large impact basins.
+ These dark areas, meaning "seas" in Latin, were named by early astronomers who mistakenly believed they were bodies of water.
+ The remainder of the surface consists of the bright, rugged highlands, or terrae, which are heavily cratered and generally 4 to 5 km above the average lunar elevation.
+ The highlands are composed primarily of anorthosite, an igneous rock formed from slowly cooled lava, while the maria are composed of basalt, a rock formed from rapidly cooled lava.
+
+The Moon's surface is extensively cratered due to billions of years of impacts from meteoroids, asteroids, and comets, with the most prominent craters like Tycho being over 85 kilometers wide.</div>
+    </div>
+  </div>
+
+</body>
+</html>

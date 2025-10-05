@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Stellar Stories: Space Weather</title>
+      <style>
+    body {
+      margin: 0;
+      background-color: #1e1e2f;
+      font-family: 'Segoe UI', sans-serif;
+    }
+
+    .go-back-btn {
+      position: fixed;
+      top: 20px;
+      right: 20px;
+      padding: 12px 25px;
+      color: white;
+      text-decoration: none;
+      font-size: 16px;
+      font-weight: bold;
+      background: linear-gradient(45deg, #3f3235, #161515, #1e90ff, #00c9ff);
+      background-size: 400% 400%;
+      border-radius: 30px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      animation: gradientMove 5s ease infinite;
+      z-index: 999;
+    }
+
+    .go-back-btn:hover {
+      transform: scale(1.05);
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.4);
+    }
+
+    @keyframes gradientMove {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+  </style>
+</head>
+<body>
+
+
+
+  <!-- Top Right "Go Back" Button -->
+  <a href="javascript:history.back()" class="go-back-btn">← Go Back</a>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Orbitron', sans-serif;
+      background: black;
+      overflow: hidden;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    canvas {
+      position: fixed;
+      top: 0;
+      left: 0;
+      z-index: -1;
+    }
+
+    h1 {
+      color: white;
+      margin-bottom: 20px;
+      text-shadow: 0 0 10px #0ff;
+    }
+
+    .game-board {
+      display: grid;
+      grid-template-columns: repeat(4, 100px);
+      gap: 15px;
+      perspective: 1000px;
+    }
+
+    .card {
+      width: 100px;
+      height: 140px;
+      position: relative;
+      cursor: pointer;
+      transform-style: preserve-3d;
+      transition: transform 0.6s;
+    }
+
+    .card.flip {
+      transform: rotateY(180deg);
+    }
+
+    .card .front,
+    .card .back {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      backface-visibility: hidden;
+      border-radius: 10px;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 28px;
+      color: white;
+      font-weight: bold;
+      padding: 0;
+    }
+
+    .card .front {
+      background: #0ff;
+      transform: rotateY(180deg);
+    }
+
+    .card .back {
+      background: #111;
+      border: 2px solid #0ff;
+      font-size: 40px;
+    }
+
+    .win-message {
+      margin-top: 20px;
+      font-size: 24px;
+      color: lime;
+      text-shadow: 0 0 10px lime;
+      display: none;
+    }
+
+    .win-message.show {
+      display: block;
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.1); }
+      100% { transform: scale(1); }
+    }
+
+    .card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 10px;
+    }
+  </style>
+</head>
+<body>
+  <canvas id="stars"></canvas>
+
+  <h1><b><i>STELLAR CARD GAME</i></b></h1><br><br><br>
+
+  <div class="game-board" id="board"></div>
+  <div class="win-message" id="winMessage">🌟 Galactic Victory! You matched three! 🌟</div>
+
+  <script>
+    // ==== STARFIELD BACKGROUND ====
+    const canvas = document.getElementById('stars');
+    const ctx = canvas.getContext('2d');
+    let width, height;
+    let stars = [];
+
+    function resize() {
+      width = window.innerWidth;
+      height = window.innerHeight;
+      canvas.width = width;
+      canvas.height = height;
+      stars = Array(200).fill().map(() => ({
+        x: Math.random() * width,
+        y: Math.random() * height,
+        radius: Math.random() * 1.5,
+        speed: Math.random() * 0.5 + 0.2
+      }));
+    }
+
+    function drawStars() {
+      ctx.clearRect(0, 0, width, height);
+      ctx.fillStyle = 'white';
+      stars.forEach(star => {
+        ctx.beginPath();
+        ctx.arc(star.x, star.y, star.radius, 0, Math.PI * 2);
+        ctx.fill();
+        star.y += star.speed;
+        if (star.y > height) {
+          star.y = 0;
+          star.x = Math.random() * width;
+        }
+      });
+      requestAnimationFrame(drawStars);
+    }
+
+    window.addEventListener('resize', resize);
+    resize();
+    drawStars();
+
+    // ==== GAME LOGIC ====
+    const board = document.getElementById('board');
+    const winMessage = document.getElementById('winMessage');
+    // Stellar Image Cards (from NASA, Unsplash, Wikimedia)
+const cardTypes = [
+  'https://imgs.search.brave.com/Li0XjMUmEqBeMlwehVsWbAlM4TDcjgLKwZlcYJwtakE/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly9jZG4u/cGl4YWJheS5jb20v/cGhvdG8vMjAxMS8x/Mi8xMy8xNC8zMS9l/YXJ0aC0xMTAxNV82/NDAuanBn',// earth
+  'https://imgs.search.brave.com/acLTqf8B6AGKEITazp0hX69nSQgtvFl7fHkfwsVFSlU/rs:fit:500:0:1:0/g:ce/aHR0cHM6Ly9pLm5h/dGdlb2ZlLmNvbS9u/L2U0ODQwODhkLTMz/MzQtNGFiNi05Yjc1/LTYyM2Y3Yjg1MDVj/OS8xMDg2LmpwZw',// galaxy
+  'https://imgs.search.brave.com/PYWK3c4Z--smn4Sm5jNMtdpH1td0mehrPKGjREzjHPo/rs:fit:500:0:1:0/g:ce/aHR0cHM6Ly9pbWFn/ZXMubmV3c2NpZW50/aXN0LmNvbS93cC1j/b250ZW50L3VwbG9h/ZHMvMjAyNC8wMS8x/MTEzMTMwOC9TRUlf/MTg0NTM4Mjk4Lmpw/Zw',//sun
+  'https://science.nasa.gov/wp-content/uploads/2024/03/pia01492-neptune-full-disk-16x9-1.jpg?resize=1200,675',//neptune
+  'https://imgs.search.brave.com/X0TUjOKLzeNk35LS4LQf8gXfjMZiD-23K6tgzC-XMx8/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly9wbmdp/bWcuY29tL3VwbG9h/ZHMvbW9vbi9zbWFs/bC9tb29uX1BORzM2/LnBuZw',//moon
+];
+
+
+  
+
+    let flippedCards = [];
+    let matchCount = 0;
+
+    function shuffle(array) {
+      for (let i = array.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [array[i], array[j]] = [array[j], array[i]];
+      }
+      return array;
+    }
+
+    function generateCards() {
+      let baseCards = [];
+      for (let i = 0; i < cardTypes.length; i++) {
+        baseCards.push(cardTypes[i], cardTypes[i], cardTypes[i]); // 3 of each
+      }
+      return shuffle(baseCards.slice(0, 12)); // Only 12 cards total
+    }
+
+    function createCard(imageUrl) {
+      const card = document.createElement('div');
+      card.classList.add('card');
+      card.dataset.symbol = imageUrl;
+
+      const front = document.createElement('div');
+      front.classList.add('front');
+
+      const frontImg = document.createElement('img');
+      frontImg.src = imageUrl;
+      frontImg.alt = "stellar image";
+
+      front.appendChild(frontImg);
+
+      const back = document.createElement('div');
+      back.classList.add('back');
+      back.textContent = '🌌';
+
+      card.appendChild(front);
+      card.appendChild(back);
+
+      card.addEventListener('click', () => flipCard(card));
+
+      return card;
+    }
+
+    function flipCard(card) {
+      if (card.classList.contains('flip') || flippedCards.length >= 3) return;
+
+      card.classList.add('flip');
+      flippedCards.push(card);
+
+      if (flippedCards.length === 3) {
+        const symbols = flippedCards.map(c => c.dataset.symbol);
+        const allMatch = symbols.every(s => s === symbols[0]);
+
+        setTimeout(() => {
+          if (allMatch) {
+            matchCount++;
+            flippedCards = [];
+
+            if (matchCount >= 1) {
+              winMessage.classList.add('show');
+            }
+          } else {
+            flippedCards.forEach(c => c.classList.remove('flip'));
+            flippedCards = [];
+          }
+        }, 1000);
+      }
+    }
+
+    function initGame() {
+      board.innerHTML = '';
+      const selectedCards = generateCards();
+      selectedCards.forEach(imageUrl => {
+        const card = createCard(imageUrl);
+        board.appendChild(card);
+      });
+    }
+
+    initGame();
+  </script>
+</body>
+</html>
